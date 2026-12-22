@@ -2431,26 +2431,113 @@
 </script>
 <script>
 (function () {
-  const hideFollowerUI = () => {
-    const keywords = ["follower", "followers", "người theo dõi", "following", "avatar"];
-    document.querySelectorAll("div, p, span, small, label, li, section").forEach((el) => {
-      if (el.closest("script, style, #deleteModal")) return;
+  const PANEL_ID = "tcc-tiktok-suggest-panel";
+
+  const cleanUsername = (val) =>
+    (val || "")
+      .trim()
+      .replace(/^@+/, "")
+      .replace(/\s+/g, "")
+      .toLowerCase();
+
+  const buildSuggestions = (raw, apiList) => {
+    const base = cleanUsername(raw);
+    if (!base) return [];
+    const list = Array.isArray(apiList) ? apiList.map(cleanUsername).filter(Boolean) : [];
+    return Array.from(
+      new Set([
+        ...list,
+        base,
+        `${base}_official`,
+        `${base}.vn`,
+        `${base}_vip`,
+        `real_${base}`,
+      ])
+    );
+  };
+
+  const hideOnlyFollowerLines = () => {
+    document.querySelectorAll("div, p, span, small, label, li").forEach((el) => {
+      if (el.closest(`#${PANEL_ID}, #deleteModal, script, style`)) return;
+      if (el.querySelector(`#${PANEL_ID}`)) return;
       const txt = (el.textContent || "").trim().toLowerCase();
-      if (!txt) return;
-      const isFollowerLine =
-        (txt.includes("người theo dõi") || txt.includes("followers")) && txt.length < 120;
-      if (isFollowerLine) {
+      if (!txt || txt.length > 120) return;
+      if (
+        txt.includes("người theo dõi") ||
+        txt.includes("followers") ||
+        txt.includes("lỗi nguồn dữ liệu")
+      ) {
         el.style.setProperty("display", "none", "important");
       }
     });
-    document.querySelectorAll("img").forEach((img) => {
-      const src = (img.getAttribute("src") || "").toLowerCase();
-      const alt = (img.getAttribute("alt") || "").toLowerCase();
-      if (src.startsWith("data:image") || keywords.some((k) => alt.includes(k))) {
-        if (!img.closest("#deleteModal")) {
-          img.style.setProperty("display", "none", "important");
+  };
+
+  const findSearchInput = () => {
+    const inputs = Array.from(document.querySelectorAll("input"));
+    return (
+      inputs.find((inp) => {
+        const ph = ((inp.getAttribute("placeholder") || "") + " " + (inp.id || "") + " " + (inp.name || "")).toLowerCase();
+        return ph.includes("tiktok") || ph.includes("id") || ph.includes("user") || ph.includes("username") || ph.includes("tìm");
+      }) || inputs[0] || null
+    );
+  };
+
+  const renderPanel = (rawValue, apiList) => {
+    const input = findSearchInput();
+    const anchor = input ? (input.closest("form, .search, .input-group, div") || input.parentElement) : document.body;
+    if (!anchor) return;
+
+    let panel = document.getElementById(PANEL_ID);
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = PANEL_ID;
+      panel.style.cssText =
+        "margin-top:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);display:flex;flex-direction:column;gap:8px;";
+      anchor.insertAdjacentElement("afterend", panel);
+    }
+
+    const clean = cleanUsername(rawValue);
+    const items = buildSuggestions(clean, apiList);
+
+    if (!clean) {
+      panel.innerHTML = `<div style="font-size:12px;opacity:0.75;">Nhập ID TikTok để xem gợi ý tên và mở thẳng sang TikTok.</div>`;
+      return;
+    }
+
+    const rowsHtml = items
+      .map((name) => {
+        const ttUrl = `https://www.tiktok.com/@${encodeURIComponent(name)}`;
+        return `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,0.22);">
+            <button type="button" data-pick="${name}" style="flex:1;text-align:left;background:none;border:none;color:inherit;cursor:pointer;font-size:13px;padding:2px 0;">
+              @${name}
+            </button>
+            <a href="${ttUrl}" target="_blank" rel="noopener noreferrer" style="padding:5px 10px;border-radius:6px;background:#fe2c55;color:#fff;text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap;">
+              TikTok
+            </a>
+          </div>
+        `;
+      })
+      .join("");
+
+    panel.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span style="font-size:12px;opacity:0.85;">Gợi ý tên cho <b>@${clean}</b></span>
+        <a href="https://www.tiktok.com/@${encodeURIComponent(clean)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:#ff6b88;text-decoration:none;">Mở @${clean} ↗</a>
+      </div>
+      ${rowsHtml}
+    `;
+
+    panel.querySelectorAll("[data-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const picked = btn.getAttribute("data-pick") || "";
+        if (input) {
+          input.value = picked;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          input.dispatchEvent(new Event("change", { bubbles: true }));
         }
-      }
+        renderPanel(picked, apiList);
+      });
     });
   };
 
@@ -2469,6 +2556,8 @@
             nickname: data.nickname || data.username || "",
             suggestions: Array.isArray(data.suggestions) ? data.suggestions : [],
           };
+          const inp = findSearchInput();
+          renderPanel(cleanData.username || (inp ? inp.value : ""), cleanData.suggestions);
           return new Response(JSON.stringify(cleanData), {
             status: 200,
             headers: { "Content-Type": "application/json; charset=utf-8" },
@@ -2479,11 +2568,22 @@
     };
   }
 
-  hideFollowerUI();
-  new MutationObserver(hideFollowerUI).observe(document.documentElement, {
-    childList: true,
-    subtree: true,
+  document.addEventListener("input", (e) => {
+    const inp = findSearchInput();
+    if (inp && e.target === inp) {
+      renderPanel(inp.value, []);
+    }
   });
+
+  hideOnlyFollowerLines();
+  renderPanel("", []);
+  new MutationObserver(() => {
+    hideOnlyFollowerLines();
+    if (!document.getElementById(PANEL_ID)) {
+      const inp = findSearchInput();
+      renderPanel(inp ? inp.value : "", []);
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
 })();
-</script></body>
+</script> </body>
 </html>

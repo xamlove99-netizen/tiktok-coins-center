@@ -34,7 +34,7 @@
       --admin-line: rgba(255, 184, 0, 0.45);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
       scrollbar-width: none;
@@ -54,11 +54,14 @@
     body {
       scrollbar-width: none;
       -ms-overflow-style: none;
+      overscroll-behavior: none;
+      overscroll-behavior-y: none;
+      touch-action: pan-y;
     }
 
     body {
       margin: 0;
-      min-height: 100vh;
+      min-height: 100dvh;
       background: radial-gradient(circle at top, #1d2230 0%, var(--bg) 58%);
       color: var(--text);
       font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -78,8 +81,9 @@
       display: flex;
       flex-direction: column;
       min-height: 680px;
-      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
       position: relative;
+      overscroll-behavior: contain;
     }
 
     /* Header */
@@ -319,6 +323,8 @@
     .content {
       padding: 18px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -735,6 +741,7 @@
       justify-content: center;
       padding: 16px;
       z-index: 50;
+      overscroll-behavior: contain;
     }
 
     .modal-backdrop.open {
@@ -753,12 +760,52 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
       max-height: 90%;
       overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     .modal h3 {
       margin: 0;
       font-size: 16px;
       font-weight: 800;
+    }
+
+    .success-modal {
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding: 24px 20px;
+    }
+
+    .success-check {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-line);
+      color: var(--ok-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+    }
+
+    .success-meta {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .success-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .row-2 {
@@ -797,6 +844,7 @@
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
       max-height: 230px;
       overflow-y: auto;
+      overscroll-behavior: contain;
       z-index: 30;
       display: none;
       flex-direction: column;
@@ -1121,6 +1169,36 @@
       </div>
     </div>
 
+    <!-- MODAL: EXCHANGE SUCCESS -->
+    <div class="modal-backdrop" id="exchangeSuccessModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+      <div class="modal success-modal">
+        <div class="success-check" aria-hidden="true">✓</div>
+        <h3 id="successTitle">Chuyển xu thành công</h3>
+        <div id="successSubtitle" style="font-size: 13px; color: var(--muted); line-height: 1.4;">
+          Giao dịch của bạn đã hoàn tất.
+        </div>
+        <div class="success-meta">
+          <div class="success-row">
+            <span style="color: var(--muted);" id="lblSuccessTo">Người nhận</span>
+            <strong id="successTo">@user</strong>
+          </div>
+          <div class="success-row">
+            <span style="color: var(--muted);" id="lblSuccessCoins">Số xu đã chuyển</span>
+            <strong style="color: var(--gold);" id="successCoins">0 xu</strong>
+          </div>
+          <div class="success-row">
+            <span style="color: var(--muted);" id="lblSuccessFiat">Giá trị quy đổi</span>
+            <strong id="successFiat">0 ₫</strong>
+          </div>
+          <div class="success-row">
+            <span style="color: var(--muted);" id="lblSuccessBalance">Số dư còn lại</span>
+            <strong id="successBalance">0 xu</strong>
+          </div>
+        </div>
+        <button class="btn-gold" id="btnCloseSuccessModal" onclick="closeExchangeSuccessModal()">Hoàn tất</button>
+      </div>
+    </div>
+
     <!-- MODAL: EDIT / ADD MEMBER -->
     <div class="modal-backdrop" id="memberModal">
       <div class="modal">
@@ -1290,6 +1368,13 @@
         errInvalidAmt: "Số xu chuyển phải lớn hơn 0.",
         errInsufficient: "Số dư xu không đủ để thực hiện giao dịch.",
         okExchanged: "Đã chuyển {n} xu tới {to}!",
+        successTitle: "Chuyển xu thành công",
+        successSubtitle: "Giao dịch của bạn đã hoàn tất.",
+        lblSuccessTo: "Người nhận",
+        lblSuccessCoins: "Số xu đã chuyển",
+        lblSuccessFiat: "Giá trị quy đổi",
+        lblSuccessBalance: "Số dư còn lại",
+        btnCloseSuccessModal: "Hoàn tất",
         lblHistoryTitle: "Lịch sử giao dịch",
         emptyHistory: "Chưa có giao dịch nào.",
         coinsUnit: "xu",
@@ -1395,6 +1480,13 @@
         errInvalidAmt: "Transfer amount must be greater than 0.",
         errInsufficient: "Insufficient coin balance for this transaction.",
         okExchanged: "Transferred {n} coins to {to}!",
+        successTitle: "Transfer completed",
+        successSubtitle: "Your transaction has been completed.",
+        lblSuccessTo: "Recipient",
+        lblSuccessCoins: "Coins sent",
+        lblSuccessFiat: "Equivalent value",
+        lblSuccessBalance: "Remaining balance",
+        btnCloseSuccessModal: "Done",
         lblHistoryTitle: "Transaction history",
         emptyHistory: "No transactions yet.",
         coinsUnit: "coins",
@@ -1446,7 +1538,6 @@
     let adminFilter = "all";
     let currentScreen = "auth";
 
-    // Built-in suggested TikTok accounts for real-time typeahead search
     const SUGGESTED_TIKTOK_ACCOUNTS = [
       { handle: "@linh.ka", name: "Linh Ka", followers: "2.4M", color: "linear-gradient(135deg, #fe2c55, #ff7a90)" },
       { handle: "@mixigaming", name: "MixiGaming", followers: "7.8M", color: "linear-gradient(135deg, #3b82f6, #60a5fa)" },
@@ -1468,7 +1559,6 @@
       return str;
     }
 
-    // Load & Seed Default Data
     function initData() {
       lang = localStorage.getItem(STORAGE_LANG) === "en" ? "en" : "vi";
 
@@ -1546,7 +1636,6 @@
       document.getElementById("btnBack").textContent = t("back");
       document.getElementById("btnLogout").textContent = t("logout");
 
-      // Auth screen
       document.getElementById("authSubtitle").textContent = t("authSubtitle");
       document.getElementById("tabLogin").textContent = t("tabLogin");
       document.getElementById("tabRegister").textContent = t("tabRegister");
@@ -1566,7 +1655,6 @@
       document.getElementById("regConfirm").placeholder = t("phRegConfirm");
       document.getElementById("btnRegSubmit").textContent = t("btnRegister");
 
-      // Home screen
       document.getElementById("lblHomeBalance").textContent = t("balanceLabel");
       document.getElementById("menuEditTitle").textContent = t("menuEditTitle");
       document.getElementById("menuEditDesc").textContent = t("menuEditDesc");
@@ -1575,14 +1663,12 @@
       document.getElementById("menuAdminTitle").textContent = t("menuAdminTitle");
       document.getElementById("menuAdminDesc").textContent = t("menuAdminDesc");
 
-      // Edit screen
       document.getElementById("lblTwoWay").textContent = t("lblTwoWay");
       document.getElementById("lblRateHint").innerHTML = t("lblRateHint");
       document.getElementById("lblInputCoins").textContent = t("lblInputCoins");
       document.getElementById("labelFiat").textContent = currency === "USD" ? t("lblFiatUSD") : t("lblFiatVND");
       document.getElementById("btnSaveBalance").textContent = t("btnSaveBalance");
 
-      // Exchange screen
       document.getElementById("lblExBalance").textContent = t("balanceLabel");
       document.getElementById("lblLookup").textContent = t("lblLookup");
       document.getElementById("lookupInput").placeholder = t("phLookup");
@@ -1593,14 +1679,20 @@
       document.getElementById("btnConfirmExchange").textContent = t("btnConfirmExchange");
       document.getElementById("lblHistoryTitle").textContent = t("lblHistoryTitle");
 
-      // Admin screen
+      document.getElementById("successTitle").textContent = t("successTitle");
+      document.getElementById("successSubtitle").textContent = t("successSubtitle");
+      document.getElementById("lblSuccessTo").textContent = t("lblSuccessTo");
+      document.getElementById("lblSuccessCoins").textContent = t("lblSuccessCoins");
+      document.getElementById("lblSuccessFiat").textContent = t("lblSuccessFiat");
+      document.getElementById("lblSuccessBalance").textContent = t("lblSuccessBalance");
+      document.getElementById("btnCloseSuccessModal").textContent = t("btnCloseSuccessModal");
+
       document.getElementById("lblAccountList").textContent = t("lblAccountList");
       document.getElementById("btnAddMember").textContent = t("btnAddMember");
       document.getElementById("filterAll").textContent = t("filterAll");
       document.getElementById("filterApproved").textContent = t("filterApproved");
       document.getElementById("adminSearchInput").placeholder = t("phAdminSearch");
 
-      // Modals
       document.getElementById("lblModalUser").textContent = t("lblUsername");
       document.getElementById("lblModalName").textContent = t("lblDisplayName");
       document.getElementById("lblModalPass").textContent = t("lblModalPass");
@@ -1615,7 +1707,6 @@
       document.getElementById("btnDeleteCancel").textContent = t("btnCancel");
       document.getElementById("btnDeleteConfirm").textContent = t("btnDeleteConfirm");
 
-      // Update dynamic text
       if (currentUser) {
         const badge = document.getElementById("userRoleBadge");
         badge.textContent = currentUser.role === "admin" ? t("roleAdmin") : t("roleMember");
@@ -1636,7 +1727,6 @@
       localStorage.setItem(STORAGE_HISTORY, JSON.stringify(historyList));
     }
 
-    // Helpers
     function formatNumber(n) {
       return Number(n || 0).toLocaleString("en-US");
     }
@@ -1674,7 +1764,6 @@
       el.className = "alert show " + type;
     }
 
-    // Auth Logic
     function switchAuthTab(tab) {
       const isLogin = tab === "login";
       document.getElementById("tabLogin").classList.toggle("active", isLogin);
@@ -1771,7 +1860,6 @@
       showGlobalAlert(t("okLogout"), "ok");
     }
 
-    // Navigation & UI Refresh
     function updateBalanceDisplays() {
       if (!currentUser) return;
       const coinsFormatted = formatNumber(currentUser.coins);
@@ -1844,6 +1932,9 @@
       const target = document.getElementById("screen-" + name);
       if (target) target.classList.add("active");
 
+      const contentEl = document.querySelector(".content");
+      if (contentEl) contentEl.scrollTop = 0;
+
       const backBtn = document.getElementById("btnBack");
       const userBar = document.getElementById("userBar");
       const langToggle = document.getElementById("langToggle");
@@ -1870,7 +1961,6 @@
         headerCurrencyBtn.style.display = "inline-flex";
         prepareEditScreen();
       } else if (name === "exchange") {
-        // Clean Transfer / Exchange view: HIDE user info bar, role badge, logout button
         backBtn.style.visibility = "visible";
         userBar.style.display = "none";
         langToggle.style.display = "none";
@@ -1901,7 +1991,6 @@
       updateExchangeSummary();
     }
 
-    // Screen 2: Edit Money & Coins
     function prepareEditScreen() {
       if (!currentUser) return;
       document.getElementById("labelFiat").textContent = currency === "USD" ? t("lblFiatUSD") : t("lblFiatVND");
@@ -1932,7 +2021,6 @@
       showScreen("home");
     }
 
-    // Screen 3: Exchange / Transfer
     function openRealTikTokSearch() {
       const raw = document.getElementById("lookupInput").value.trim().replace(/^@+/, "");
       const url = raw
@@ -2052,7 +2140,6 @@
       renderLookupBox();
     }
 
-    // Close autocomplete dropdown when clicking outside
     document.addEventListener("click", (e) => {
       const wrap = document.querySelector(".lookup-wrap");
       const dropdown = document.getElementById("lookupSuggestions");
@@ -2119,6 +2206,18 @@
           : t("summaryEmpty");
     }
 
+    function openExchangeSuccessModal({ to, coins, fiatText, remainingCoins }) {
+      document.getElementById("successTo").textContent = to;
+      document.getElementById("successCoins").textContent = `${formatNumber(coins)} ${t("coinsUnit")}`;
+      document.getElementById("successFiat").textContent = fiatText;
+      document.getElementById("successBalance").textContent = `${formatNumber(remainingCoins)} ${t("coinsUnit")}`;
+      document.getElementById("exchangeSuccessModal").classList.add("open");
+    }
+
+    function closeExchangeSuccessModal() {
+      document.getElementById("exchangeSuccessModal").classList.remove("open");
+    }
+
     function executeExchange() {
       if (!currentUser) return;
       const amt = getExchangeAmount();
@@ -2141,12 +2240,13 @@
       currentUser.coins -= amt;
       saveUsers();
 
+      const fiatText = formatFiat(amt);
       historyList.unshift({
         id: Date.now(),
         by: currentUser.username,
         to: lookedUpUser.handle,
         coins: amt,
-        fiatText: formatFiat(amt),
+        fiatText,
         time: new Date().toLocaleString(lang === "en" ? "en-US" : "vi-VN")
       });
       saveHistory();
@@ -2154,6 +2254,12 @@
       updateBalanceDisplays();
       renderHistory();
       showGlobalAlert(t("okExchanged", { n: formatNumber(amt), to: lookedUpUser.handle }), "ok");
+      openExchangeSuccessModal({
+        to: lookedUpUser.handle,
+        coins: amt,
+        fiatText,
+        remainingCoins: currentUser.coins
+      });
     }
 
     function renderHistory() {
@@ -2177,7 +2283,6 @@
       `).join("");
     }
 
-    // Screen 4: Admin Member Management
     function setAdminFilter(filter) {
       adminFilter = filter;
       document.getElementById("filterAll").classList.toggle("active", filter === "all");
@@ -2279,7 +2384,6 @@
       return String(str || "").replace(/'/g, "\\'");
     }
 
-    // Add / Edit Member Modal
     function openAddMemberModal() {
       document.getElementById("modalTitle").textContent = t("modalAddTitle");
       document.getElementById("modalMode").value = "add";
@@ -2369,7 +2473,6 @@
       }
     }
 
-    // Delete Member Modal
     function openDeleteModal(username) {
       if (username === "admin") return;
       pendingDeleteUsername = username;
@@ -2392,33 +2495,58 @@
       showGlobalAlert(t("okDeleted", { u: deleted }), "ok");
     }
 
+    // Prevent pull-to-refresh bounce on WebView without blocking inner scroll/inputs
+    (function () {
+      let startY = 0;
+      document.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches.length === 1) {
+          startY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      document.addEventListener("touchmove", (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        const deltaY = e.touches[0].clientY - startY;
+        const contentEl = document.querySelector(".content");
+        const inModal = e.target.closest(".modal-backdrop.open, .lookup-suggestions.open");
+        const inInput = e.target.closest("input, textarea, select");
+        const scrollTop = contentEl
+          ? contentEl.scrollTop
+          : (window.scrollY || document.documentElement.scrollTop || 0);
+
+        if (!inModal && !inInput && scrollTop <= 0 && deltaY > 6 && e.cancelable) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+    })();
+
     window.addEventListener("DOMContentLoaded", initData);
   </script>
-<style>
-  .suggestion-sub,
-  #nl-badge-frame,
-  iframe[data-nl-ready],
-  iframe[style*="z-index: 2147483645"] {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-</style>
-<script>
-(function () {
-  const cleanDom = () => {
-    document.querySelectorAll(".suggestion-sub").forEach((el) => el.remove());
-    document
-      .querySelectorAll('#nl-badge-frame, iframe[data-nl-ready], iframe[src*="nl-badge"]')
-      .forEach((el) => el.remove());
-  };
-  cleanDom();
-  new MutationObserver(cleanDom).observe(document.documentElement, {
-    childList: true,
-    subtree: true,
-  });
-})();
-</script>
+  <style>
+    .suggestion-sub,
+    #nl-badge-frame,
+    iframe[data-nl-ready],
+    iframe[style*="z-index: 2147483645"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+  </style>
+  <script>
+  (function () {
+    const cleanDom = () => {
+      document.querySelectorAll(".suggestion-sub").forEach((el) => el.remove());
+      document
+        .querySelectorAll('#nl-badge-frame, iframe[data-nl-ready], iframe[src*="nl-badge"]')
+        .forEach((el) => el.remove());
+    };
+    cleanDom();
+    new MutationObserver(cleanDom).observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+    });
+  })();
+  </script>
 </body>
 </html>

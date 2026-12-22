@@ -2394,5 +2394,22 @@
 
     window.addEventListener("DOMContentLoaded", initData);
   </script>
-</body>
+<script>
+(function () {
+  const hideSubFollower = () => {
+    document.querySelectorAll("div, p, span, small").forEach((el) => {
+      if (el.closest("script, style, #deleteModal")) return;
+      const t = (el.textContent || "").trim().toLowerCase();
+      if (t.endsWith("người theo dõi") && t.length < 60 && el.children.length === 0) {
+        el.style.setProperty("display", "none", "important");
+      }
+    });
+  };
+  hideSubFollower();
+  new MutationObserver(hideSubFollower).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+  });
+})();
+</script></body>
 </html>

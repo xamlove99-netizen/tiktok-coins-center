@@ -2411,71 +2411,39 @@
     subtree: true,
   });
 })();
-</script><style>
-  a[href*="netlify.com"][class*="badge"],
-  [class*="netlify-badge"],
-  [id*="netlify-badge"],
-  iframe[src*="netlify"] {
+<style>
+  body {
+    padding-bottom: 96px;
+  }
+  iframe[data-nl-ready],
+  iframe[style*="z-index: 2147483645"],
+  iframe[style*="position: fixed"][style*="bottom"],
+  iframe[style*="position:fixed"][style*="bottom"] {
     display: none !important;
     visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
 </style>
 <script>
-(function () {
-  const hideNetlifyBadge = () => {
-    document.querySelectorAll("a, div, button, span").forEach((el) => {
-      if (el.closest("#deleteModal, .modal")) return;
-      const text = (el.textContent || "").trim().toLowerCase();
-      const href = (el.getAttribute && el.getAttribute("href")) || "";
-      if (text === "powered by netlify" || href.includes("netlify.com/?utm_")) {
-        const box = el.closest("a, div") || el;
-        box.style.setProperty("display", "none", "important");
-        box.style.setProperty("visibility", "hidden", "important");
-      }
-    });
-  };
-  hideNetlifyBadge();
-  new MutationObserver(hideNetlifyBadge).observe(document.documentElement, {
-    childList: true,
-    subtree: true,
-  });
-})();
-</script><script>
-(function () {
-  const hideBadgeInRoot = (root) => {
-    if (!root || !root.querySelectorAll) return;
-    root.querySelectorAll("*").forEach((el) => {
-      if (el.shadowRoot) {
-        hideBadgeInRoot(el.shadowRoot);
-      }
-      const txt = (el.textContent || "").trim().toLowerCase();
-      if (txt === "powered by netlify") {
-        const target =
-          (el.getRootNode && el.getRootNode().host) ||
-          el.closest("a, button, div, section, aside") ||
-          el;
-        target.style.setProperty("display", "none", "important");
-        target.style.setProperty("visibility", "hidden", "important");
-        target.style.setProperty("opacity", "0", "important");
-        target.style.setProperty("pointer-events", "none", "important");
-        if (target.parentNode && target.id !== "root") {
-          target.remove();
+  (function () {
+    const clean = () => {
+      document.querySelectorAll("iframe").forEach((el) => {
+        const st = (el.getAttribute("style") || "").toLowerCase();
+        if (
+          el.hasAttribute("data-nl-ready") ||
+          st.includes("2147483645") ||
+          (st.includes("fixed") && st.includes("bottom") && el.offsetHeight <= 100)
+        ) {
+          el.remove();
         }
-      }
+      });
+    };
+    clean();
+    new MutationObserver(clean).observe(document.documentElement, {
+      childList: true,
+      subtree: true,
     });
-  };
-
-  const run = () => {
-    hideBadgeInRoot(document);
-    if (document.body) hideBadgeInRoot(document.body);
-  };
-
-  run();
-  window.addEventListener("load", () => setTimeout(run, 300));
-  new MutationObserver(run).observe(document.documentElement, {
-    childList: true,
-    subtree: true,
-  });
-})();
-</script></body>
+  })();
+</script>
 </html>

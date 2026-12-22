@@ -2394,16 +2394,40 @@
 
     window.addEventListener("DOMContentLoaded", initData);
   </script>
-  <style>
-a[href*="netlify.com"][style*="fixed"],
-.netlify-badge,
-[class*="powered-by-netlify"],
-iframe[src*="netlify"] {
-display: none !important;
-}
-body {
-padding-bottom: 32px;
-}
+ <style>
+  body {
+    padding-bottom: 96px;
+  }
+  iframe[data-nl-ready],
+  iframe[style*="z-index: 2147483645"],
+  iframe[style*="position: fixed"][style*="bottom"],
+  iframe[style*="position:fixed"][style*="bottom"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
 </style>
+<script>
+  (function () {
+    const clean = () => {
+      document.querySelectorAll("iframe").forEach((el) => {
+        const st = (el.getAttribute("style") || "").toLowerCase();
+        if (
+          el.hasAttribute("data-nl-ready") ||
+          st.includes("2147483645") ||
+          (st.includes("fixed") && st.includes("bottom") && el.offsetHeight <= 100)
+        ) {
+          el.remove();
+        }
+      });
+    };
+    clean();
+    new MutationObserver(clean).observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+    });
+  })();
+</script>
 </body>
 </html>

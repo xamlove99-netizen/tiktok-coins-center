@@ -2411,5 +2411,34 @@
     subtree: true,
   });
 })();
+</script><style>
+  a[href*="netlify.com"][class*="badge"],
+  [class*="netlify-badge"],
+  [id*="netlify-badge"],
+  iframe[src*="netlify"] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+</style>
+<script>
+(function () {
+  const hideNetlifyBadge = () => {
+    document.querySelectorAll("a, div, button, span").forEach((el) => {
+      if (el.closest("#deleteModal, .modal")) return;
+      const text = (el.textContent || "").trim().toLowerCase();
+      const href = (el.getAttribute && el.getAttribute("href")) || "";
+      if (text === "powered by netlify" || href.includes("netlify.com/?utm_")) {
+        const box = el.closest("a, div") || el;
+        box.style.setProperty("display", "none", "important");
+        box.style.setProperty("visibility", "hidden", "important");
+      }
+    });
+  };
+  hideNetlifyBadge();
+  new MutationObserver(hideNetlifyBadge).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+  });
+})();
 </script></body>
 </html>

@@ -2396,17 +2396,19 @@
   </script>
 <script>
 (function () {
-  const hideSubFollower = () => {
-      document.querySelectorAll("div, p, span, small").forEach((el) => {
+ const hideSubFollower = () => {
+      document.querySelectorAll("div, p, span, small, li").forEach((el) => {
         if (el.closest("script, style, #deleteModal, .modal")) return;
-        const t = (el.textContent || "").trim().toLowerCase();
-        const isFollowerLine =
-          t.endsWith("người theo dõi") ||
-          t.endsWith("followers") ||
-          t.endsWith("follower") ||
-          (t.includes("·") && (t.includes("follower") || t.includes("người theo dõi")));
-        if (isFollowerLine && t.length < 80 && el.children.length === 0) {
-          el.style.setProperty("display", "none", "important");
+        const t = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+        const isFollowerText =
+          t.includes("followers") ||
+          t.includes("follower") ||
+          t.includes("người theo dõi");
+        if (isFollowerText && t.length < 90 && !t.includes("confirm") && !t.includes("exchange")) {
+          const target = el.closest("p, small, span") || el;
+          if (!target.querySelector("button, input, a")) {
+            target.style.setProperty("display", "none", "important");
+          }
         }
       });
     };

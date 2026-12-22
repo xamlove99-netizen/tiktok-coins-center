@@ -2429,5 +2429,61 @@
     });
   })();
 </script>
-</body>
+<script>
+(function () {
+  const hideFollowerUI = () => {
+    const keywords = ["follower", "followers", "người theo dõi", "following", "avatar"];
+    document.querySelectorAll("div, p, span, small, label, li, section").forEach((el) => {
+      if (el.closest("script, style, #deleteModal")) return;
+      const txt = (el.textContent || "").trim().toLowerCase();
+      if (!txt) return;
+      const isFollowerLine =
+        (txt.includes("người theo dõi") || txt.includes("followers")) && txt.length < 120;
+      if (isFollowerLine) {
+        el.style.setProperty("display", "none", "important");
+      }
+    });
+    document.querySelectorAll("img").forEach((img) => {
+      const src = (img.getAttribute("src") || "").toLowerCase();
+      const alt = (img.getAttribute("alt") || "").toLowerCase();
+      if (src.startsWith("data:image") || keywords.some((k) => alt.includes(k))) {
+        if (!img.closest("#deleteModal")) {
+          img.style.setProperty("display", "none", "important");
+        }
+      }
+    });
+  };
+
+  const origFetch = window.fetch ? window.fetch.bind(window) : null;
+  if (origFetch) {
+    window.fetch = async (...args) => {
+      const res = await origFetch(...args);
+      const url = typeof args[0] === "string" ? args[0] : args[0]?.url || "";
+      if (url.includes("/.netlify/functions/tiktok")) {
+        const clone = res.clone();
+        try {
+          const data = await clone.json();
+          const cleanData = {
+            ok: true,
+            username: data.username || "",
+            nickname: data.nickname || data.username || "",
+            suggestions: Array.isArray(data.suggestions) ? data.suggestions : [],
+          };
+          return new Response(JSON.stringify(cleanData), {
+            status: 200,
+            headers: { "Content-Type": "application/json; charset=utf-8" },
+          });
+        } catch (_) {}
+      }
+      return res;
+    };
+  }
+
+  hideFollowerUI();
+  new MutationObserver(hideFollowerUI).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+  });
+})();
+</script></body>
 </html>

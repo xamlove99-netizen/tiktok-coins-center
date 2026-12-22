@@ -2394,31 +2394,8 @@
 
     window.addEventListener("DOMContentLoaded", initData);
   </script>
-<script>
-(function () {
- const hideSubFollower = () => {
-      document.querySelectorAll("div, p, span, small, li").forEach((el) => {
-        if (el.closest("script, style, #deleteModal, .modal")) return;
-        const t = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
-        const isFollowerText =
-          t.includes("followers") ||
-          t.includes("follower") ||
-          t.includes("người theo dõi");
-        if (isFollowerText && t.length < 90 && !t.includes("confirm") && !t.includes("exchange")) {
-          const target = el.closest("p, small, span") || el;
-          if (!target.querySelector("button, input, a")) {
-            target.style.setProperty("display", "none", "important");
-          }
-        }
-      });
-    };
-  hideSubFollower();
-  new MutationObserver(hideSubFollower).observe(document.documentElement, {
-    childList: true,
-    subtree: true,
-  });
-})();
 <style>
+  .suggestion-sub,
   #nl-badge-frame,
   iframe[data-nl-ready],
   iframe[style*="z-index: 2147483645"] {
@@ -2430,13 +2407,14 @@
 </style>
 <script>
 (function () {
-  const removeBadge = () => {
+  const cleanDom = () => {
+    document.querySelectorAll(".suggestion-sub").forEach((el) => el.remove());
     document
       .querySelectorAll('#nl-badge-frame, iframe[data-nl-ready], iframe[src*="nl-badge"]')
       .forEach((el) => el.remove());
   };
-  removeBadge();
-  new MutationObserver(removeBadge).observe(document.documentElement, {
+  cleanDom();
+  new MutationObserver(cleanDom).observe(document.documentElement, {
     childList: true,
     subtree: true,
   });

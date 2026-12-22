@@ -1,528 +1,155 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>TikTok Coins Center</title>
-  <!-- PWA & Fullscreen Meta Tags -->
-  <meta name="theme-color" content="#0f1115" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Coins Center" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Coins Center - Chuyển / Exchange</title>
   <style>
     :root {
       --bg: #0f1115;
-      --panel: #171a21;
-      --panel-2: #1f2430;
-      --line: #2c3342;
-      --text: #f3f5f8;
-      --muted: #9aa3b2;
-      --accent: #fe2c55;
-      --accent-hover: #e5234a;
-      --gold: #ffb800;
-      --ok-bg: rgba(16, 185, 129, 0.16);
-      --ok-line: rgba(16, 185, 129, 0.45);
-      --ok-text: #6ee7b7;
-      --err-bg: rgba(254, 44, 85, 0.14);
-      --err-line: rgba(254, 44, 85, 0.45);
-      --err-text: #ff859d;
-      --admin-bg: rgba(255, 184, 0, 0.16);
-      --admin-line: rgba(255, 184, 0, 0.45);
+      --card: #181b22;
+      --card-2: #1f232c;
+      --border: #2c313d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --gold: #f5c542;
+      --pink: #fe2c55;
+      --pink-hover: #e62248;
+      --radius: 14px;
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    *::-webkit-scrollbar,
-    html::-webkit-scrollbar,
-    body::-webkit-scrollbar {
-      display: none;
-      width: 0;
-      height: 0;
-      background: transparent;
-    }
-
-    html,
-    body {
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    body {
       margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #1d2230 0%, var(--bg) 58%);
-      color: var(--text);
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      justify-content: center;
-      padding: 16px;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    .phone {
-      width: 100%;
-      max-width: 420px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      min-height: 680px;
-      max-height: calc(100vh - 32px);
-      position: relative;
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 96px;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 12px 14px 28px;
     }
 
     /* Header */
     .header {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(23, 26, 33, 0.96);
-      flex-shrink: 0;
-    }
-
-    .header-left,
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 82px;
-    }
-
-    .header-right {
-      justify-content: flex-end;
-    }
-
-    .header-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 0;
-      text-align: center;
-      flex: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .icon-btn {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: 0.15s;
-      white-space: nowrap;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--muted);
-    }
-
-    .icon-btn.danger {
-      color: var(--err-text);
-      border-color: rgba(254, 44, 85, 0.35);
-    }
-
-    /* Compact Language Switcher */
-    .lang-toggle {
-      display: inline-flex;
-      align-items: center;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 2px;
-      gap: 2px;
-    }
-
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 7px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .lang-btn.active {
-      background: var(--panel-2);
-      color: var(--gold);
-    }
-
-    /* User Bar (Hidden inside Transfer / Exchange screen) */
-    .user-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
-      background: rgba(31, 36, 48, 0.6);
-      border-bottom: 1px solid var(--line);
-      flex-shrink: 0;
-    }
-
-    .user-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), #ff7a90);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 14px;
-      flex-shrink: 0;
-      color: #fff;
+      position: relative;
+      padding: 10px 0 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
     }
 
-    .avatar.admin-av {
-      background: linear-gradient(135deg, #ffe566, #d97706);
-      color: #111;
-    }
-
-    .user-meta {
-      min-width: 0;
-    }
-
-    .user-name-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .user-name {
+    .btn-back {
+      position: absolute;
+      left: 0;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 10px;
       font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .header h1 {
+      font-size: 16px;
       font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .user-sub {
-      font-size: 11px;
-      color: var(--muted);
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
     }
 
-    .badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 99px;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-      flex-shrink: 0;
-    }
-
-    .badge-admin {
-      background: var(--admin-bg);
-      color: var(--gold);
-      border: 1px solid var(--admin-line);
-    }
-
-    .badge-member {
-      background: rgba(154, 163, 178, 0.14);
-      color: #d1d5db;
-      border: 1px solid var(--line);
-    }
-
-    .badge-pending {
-      background: rgba(255, 184, 0, 0.16);
-      color: #ffd447;
-      border: 1px solid rgba(255, 184, 0, 0.45);
-    }
-
-    .badge-approved {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border: 1px solid var(--ok-line);
-    }
-
-    .badge-rejected {
-      background: var(--err-bg);
-      color: var(--err-text);
-      border: 1px solid var(--err-line);
-    }
-
-    .pending-count-pill {
-      margin-left: auto;
-      background: var(--accent);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 99px;
-      flex-shrink: 0;
-    }
-
-    .filter-tabs {
+    /* Coin Presets Grid */
+    .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: var(--bg);
-      padding: 4px;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .preset {
+      background: var(--card-2);
+      border: 1.5px solid var(--border);
       border-radius: 12px;
-      border: 1px solid var(--line);
-    }
-
-    .filter-tab {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 8px 4px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .filter-tab.active {
-      background: var(--panel-2);
-      color: var(--text);
-    }
-
-    .btn-approve {
-      background: var(--ok-bg) !important;
-      color: var(--ok-text) !important;
-      border-color: var(--ok-line) !important;
-    }
-
-    /* Scrollable content */
-    .content {
-      padding: 18px;
-      overflow-y: auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .screen {
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .screen.active {
-      display: flex;
-    }
-
-    /* Auth Hero & Tabs */
-    .auth-hero {
+      padding: 10px 6px;
       text-align: center;
-      padding: 10px 0 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset.active {
+      border-color: var(--gold);
+      background: rgba(245, 197, 66, 0.1);
+    }
+
+    .preset-coin {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 10px;
-    }
-
-    .auth-hero h1 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .auth-hero p {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .tab-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--panel-2);
-      padding: 4px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 13px;
+      justify-content: center;
+      gap: 4px;
+      font-size: 14px;
       font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .tab-btn.active {
-      background: var(--panel);
       color: var(--text);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
-    /* Cards & Menu */
-    .balance-card {
-      background: linear-gradient(145deg, #1d212b 0%, #14171e 100%);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px;
-      position: relative;
-    }
-
-    .balance-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .balance-label {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .currency-toggle {
-      background: var(--admin-bg);
+    .preset.active .preset-coin {
       color: var(--gold);
-      border: 1px solid var(--admin-line);
-      border-radius: 99px;
-      padding: 4px 12px;
+    }
+
+    .preset-vnd {
       font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .balance-coins {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-    }
-
-    .balance-fiat {
-      margin-top: 6px;
-      font-size: 13px;
       color: var(--muted);
-      font-weight: 600;
+      margin-top: 3px;
     }
 
-    .menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .menu-card {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      cursor: pointer;
-      text-align: left;
-      color: var(--text);
-      transition: transform 0.12s, border-color 0.15s;
-      width: 100%;
-    }
-
-    .menu-card:hover {
-      border-color: rgba(255, 184, 0, 0.5);
-    }
-
-    .menu-card:active {
-      transform: scale(0.985);
-    }
-
-    .menu-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: rgba(255, 184, 0, 0.12);
-      display: flex;
+    .coin-icon {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffe57f, #f59e0b);
+      color: #111;
+      font-size: 9px;
+      font-weight: 900;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .menu-icon.pink {
-      background: rgba(254, 44, 85, 0.14);
-      color: var(--accent);
-    }
-
-    .menu-icon.blue {
-      background: rgba(59, 130, 246, 0.16);
-      color: #60a5fa;
-    }
-
-    .menu-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-
-    .menu-desc {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    /* Forms & Inputs */
-    .card {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px;
+    /* Custom Input */
+    .label-row {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
+      align-items: center;
       gap: 6px;
-    }
-
-    .field label {
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 13px;
       font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
     }
 
     .input {
       width: 100%;
       background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 13px;
       color: var(--text);
       font-size: 14px;
       outline: none;
@@ -533,2057 +160,519 @@
       border-color: var(--gold);
     }
 
-    .btn-primary {
+    .summary {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .summary b {
+      color: var(--text);
+    }
+
+    /* Search Row */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-search {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-search:active {
+      opacity: 0.85;
+    }
+
+    /* Suggestions Panel */
+    .suggest-box {
+      margin-top: 12px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .suggest-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+
+    .suggest-head a {
+      color: #ff6b88;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .suggest-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .suggest-name {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-tiktok {
+      background: var(--pink);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .btn-tiktok:active {
+      background: var(--pink-hover);
+    }
+
+    /* Submit Button */
+    .btn-submit {
       width: 100%;
-      background: var(--accent);
+      margin-top: 14px;
+      background: var(--pink);
       color: #fff;
       border: none;
       border-radius: 12px;
-      padding: 12px;
-      font-size: 14px;
+      padding: 13px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.15s;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
+    .btn-submit:active {
+      background: var(--pink-hover);
     }
 
-    .btn-gold {
-      width: 100%;
-      background: linear-gradient(135deg, #ffd447, #f59e0b);
-      color: #111;
-      border: none;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      width: 100%;
-      background: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px;
+    /* Toast / Alert */
+    .alert {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* Presets */
-    .preset-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .preset-btn {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 10px 6px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .preset-btn.selected {
-      border-color: var(--gold);
-      background: rgba(255, 184, 0, 0.12);
-      color: var(--gold);
-    }
-
-    .preset-top {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .preset-sub {
-      font-size: 10px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .coin-svg {
-      display: inline-block;
-      vertical-align: middle;
-      flex-shrink: 0;
-    }
-
-    /* Status Messages */
-    .alert {
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 600;
-      display: none;
-      line-height: 1.4;
-    }
-
-    .alert.show {
-      display: block;
     }
 
     .alert.ok {
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-line);
-      color: var(--ok-text);
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
     }
 
     .alert.err {
-      background: var(--err-bg);
-      border: 1px solid var(--err-line);
-      color: var(--err-text);
-    }
-
-    /* Member List */
-    .member-card {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .member-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .pw-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--panel);
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      color: var(--text);
-    }
-
-    .member-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 2px;
-    }
-
-    .member-actions button {
-      flex: 1;
-      padding: 8px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid var(--line);
-      background: var(--panel-2);
-      color: var(--text);
-    }
-
-    .member-actions .btn-del {
-      color: var(--err-text);
-      border-color: rgba(254, 44, 85, 0.35);
-      background: rgba(254, 44, 85, 0.08);
+      display: block;
+      background: rgba(254, 44, 85, 0.14);
+      border: 1px solid rgba(254, 44, 85, 0.4);
+      color: #fda4af;
     }
 
     /* History */
+    .history-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .history-item {
       background: var(--bg);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-    }
-
-    .history-left {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .history-amount {
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-      max-height: 90%;
-      overflow-y: auto;
-    }
-
-    .modal h3 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .lookup-result {
-      background: var(--bg);
-      border: 1px solid var(--ok-line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
       gap: 10px;
-      font-size: 13px;
     }
 
-    /* Live Typeahead / Autocomplete Dropdown */
-    .lookup-wrap {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .lookup-suggestions {
-      position: absolute;
-      top: calc(100% + 4px);
-      left: 0;
-      right: 0;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
-      max-height: 230px;
-      overflow-y: auto;
-      z-index: 30;
-      display: none;
-      flex-direction: column;
-      padding: 4px;
-    }
-
-    .lookup-suggestions.open {
-      display: flex;
-    }
-
-    .suggestion-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: background 0.12s;
-      color: var(--text);
-    }
-
-    .suggestion-item:hover {
-      background: var(--panel-2);
-    }
-
-    .suggestion-meta {
-      flex: 1;
+    .h-left {
       min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
     }
 
-    .suggestion-name {
-      font-size: 13px;
+    .h-user {
+      font-size: 13.5px;
       font-weight: 700;
-      white-space: nowrap;
+      color: var(--text);
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .suggestion-sub {
-      font-size: 11px;
-      color: var(--muted);
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .hint-box {
+    .h-time {
       font-size: 11px;
       color: var(--muted);
-      background: rgba(255, 184, 0, 0.08);
-      border: 1px dashed rgba(255, 184, 0, 0.35);
-      border-radius: 12px;
-      padding: 10px;
-      line-height: 1.45;
+      margin-top: 3px;
+    }
+
+    .h-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .h-coins {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    .h-vnd {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .empty {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    /* Ẩn Netlify badge */
+    iframe[data-nl-ready],
+    iframe[style*="z-index: 2147483645"],
+    iframe[style*="position: fixed"][style*="bottom"],
+    iframe[style*="position:fixed"][style*="bottom"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
   </style>
 </head>
 <body>
-  <div class="phone">
-    <!-- Top Header -->
+  <div class="app">
     <div class="header">
-      <div class="header-left">
-        <button class="icon-btn" id="btnBack" style="visibility: hidden;" onclick="showScreen('home')">← Quay lại</button>
-      </div>
-      <h2 class="header-title" id="headerTitle">TikTok Coins Center</h2>
-      <div class="header-right">
-        <!-- Compact Language Switcher (shown on Auth & Home screens) -->
-        <div class="lang-toggle" id="langToggle" aria-label="Language switcher">
-          <button class="lang-btn active" id="langBtnVi" onclick="setLanguage('vi')">VI</button>
-          <button class="lang-btn" id="langBtnEn" onclick="setLanguage('en')">EN</button>
-        </div>
-        <button class="icon-btn" id="headerCurrencyBtn" style="display: none;" onclick="toggleCurrency()">VND</button>
-      </div>
+      <button class="btn-back" type="button" onclick="window.history.length > 1 ? window.history.back() : null">← Quay lại</button>
+      <h1>Chuyển / Exchange</h1>
     </div>
 
-    <!-- User Info Bar (shown ONLY on Home / Edit / Admin, HIDDEN inside Transfer / Exchange screen) -->
-    <div class="user-bar" id="userBar" style="display: none;">
-      <div class="user-info">
-        <div class="avatar" id="userAvatar">U</div>
-        <div class="user-meta">
-          <div class="user-name-row">
-            <span class="user-name" id="userDisplayName">User</span>
-            <span class="badge badge-member" id="userRoleBadge">Thành viên</span>
-          </div>
-          <div class="user-sub" id="userUsernameSub">@user</div>
-        </div>
+    <!-- Chọn số xu -->
+    <div class="card">
+      <div class="grid" id="presetGrid"></div>
+
+      <div class="label-row">
+        <span class="coin-icon">♪</span>
+        <span>Hoặc nhập số xu tùy chỉnh</span>
       </div>
-      <button class="icon-btn danger" id="btnLogout" onclick="logout()">Đăng xuất</button>
+      <input id="customCoins" class="input" type="number" inputmode="numeric" min="1" placeholder="Nhập số xu muốn chuyển" />
+      <div class="summary" id="summaryText">Số lượng chọn: <b>50,000 xu</b> (≈ 6.000.000 đ)</div>
     </div>
 
-    <div class="content">
-      <!-- Global Toast/Alert -->
-      <div id="globalAlert" class="alert"></div>
-
-      <!-- SCREEN 0: AUTH (LOGIN / REGISTER) -->
-      <div class="screen active" id="screen-auth">
-        <div class="auth-hero">
-          <svg class="coin-svg" width="60" height="60" viewBox="0 0 64 64" fill="none" aria-label="TikTok Gold Coin">
-            <circle cx="32" cy="32" r="30" fill="#f3ec86"/>
-            <circle cx="32" cy="32" r="23" fill="#ffc800"/>
-            <path d="M12.5 22.5A23 23 0 0 1 39 10.2A21 21 0 0 0 13.5 36.5A23 23 0 0 1 12.5 22.5Z" fill="#f59e0b" opacity="0.9"/>
-            <path d="M35.5 17.5v18.8c0 4.2-3.4 7.7-7.7 7.7s-7.7-3.4-7.7-7.7 3.4-7.7 7.7-7.7c.7 0 1.3.1 2 .3v4.8c-.6-.2-1.3-.4-2-.4-1.6 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3V17.5h4.7zm0 0c.6 3.7 3.4 6.6 7.1 7.2v4.8c-2.8-.2-5.3-1.3-7.1-3.1v-8.9z" fill="#ffffff"/>
-          </svg>
-          <h1>TikTok Coins Center</h1>
-          <p id="authSubtitle">Đăng nhập hoặc tạo tài khoản thành viên để tiếp tục</p>
-        </div>
-
-        <div class="tab-row">
-          <button class="tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">Đăng nhập</button>
-          <button class="tab-btn" id="tabRegister" onclick="switchAuthTab('register')">Đăng ký</button>
-        </div>
-
-        <!-- Login Form -->
-        <div class="card" id="loginForm">
-          <div class="field">
-            <label for="loginUsername" id="lblLoginUser">Tên đăng nhập</label>
-            <input class="input" id="loginUsername" placeholder="Nhập tên đăng nhập" autocomplete="username" />
-          </div>
-          <div class="field">
-            <label for="loginPassword" id="lblLoginPass">Mật khẩu</label>
-            <input class="input" id="loginPassword" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" />
-          </div>
-          <div id="authAlertLogin" class="alert"></div>
-          <button class="btn-primary" id="btnLoginSubmit" onclick="handleLogin()">Đăng nhập</button>
-        </div>
-
-        <!-- Register Form -->
-        <div class="card" id="registerForm" style="display: none;">
-          <div class="field">
-            <label for="regUsername" id="lblRegUser">Tên đăng nhập</label>
-            <input class="input" id="regUsername" placeholder="Không dấu, viết liền (vd: nam123)" />
-          </div>
-          <div class="field">
-            <label for="regDisplayName" id="lblRegName">Họ tên / Biệt danh</label>
-            <input class="input" id="regDisplayName" placeholder="Ví dụ: Nguyễn Nam" />
-          </div>
-          <div class="field">
-            <label for="regPassword" id="lblRegPass">Mật khẩu</label>
-            <input class="input" id="regPassword" type="password" placeholder="Ít nhất 4 ký tự" />
-          </div>
-          <div class="field">
-            <label for="regConfirm" id="lblRegConfirm">Xác nhận mật khẩu</label>
-            <input class="input" id="regConfirm" type="password" placeholder="Nhập lại mật khẩu" />
-          </div>
-          <div id="authAlertReg" class="alert"></div>
-          <button class="btn-gold" id="btnRegSubmit" onclick="handleRegister()">Tạo tài khoản</button>
-        </div>
+    <!-- Tìm @username TikTok -->
+    <div class="card">
+      <div class="label-row">
+        <span>Tìm @username TikTok</span>
+      </div>
+      <div class="search-row">
+        <input id="usernameInput" class="input" type="text" placeholder="Nhập ID hoặc @username TikTok" autocomplete="off" />
+        <button id="btnSearch" class="btn-search" type="button">Tìm</button>
       </div>
 
-      <!-- SCREEN 1: HOME MENU -->
-      <div class="screen" id="screen-home">
-        <div class="balance-card">
-          <div class="balance-top">
-            <span class="balance-label" id="lblHomeBalance">Số dư xu hiện tại</span>
-            <button class="currency-toggle" id="homeCurrencyBtn" onclick="toggleCurrency()">VND</button>
-          </div>
-          <div class="balance-coins">
-            <svg class="coin-svg" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <circle cx="32" cy="32" r="30" fill="#f3ec86"/>
-              <circle cx="32" cy="32" r="23" fill="#ffc800"/>
-              <path d="M12.5 22.5A23 23 0 0 1 39 10.2A21 21 0 0 0 13.5 36.5A23 23 0 0 1 12.5 22.5Z" fill="#f59e0b" opacity="0.9"/>
-              <path d="M35.5 17.5v18.8c0 4.2-3.4 7.7-7.7 7.7s-7.7-3.4-7.7-7.7 3.4-7.7 7.7-7.7c.7 0 1.3.1 2 .3v4.8c-.6-.2-1.3-.4-2-.4-1.6 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3V17.5h4.7zm0 0c.6 3.7 3.4 6.6 7.1 7.2v4.8c-2.8-.2-5.3-1.3-7.1-3.1v-8.9z" fill="#ffffff"/>
-            </svg>
-            <span id="homeCoinsText">0</span>
-          </div>
-          <div class="balance-fiat" id="homeFiatText">0 ₫</div>
-        </div>
+      <!-- Khung gợi ý tên & nút TikTok -->
+      <div id="suggestBox" class="suggest-box" style="display:none;"></div>
 
-        <div class="menu-list">
-          <button class="menu-card" onclick="showScreen('edit')">
-            <div class="menu-icon">
-              <svg class="coin-svg" width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <circle cx="32" cy="32" r="30" fill="#f3ec86"/>
-                <circle cx="32" cy="32" r="23" fill="#ffc800"/>
-                <path d="M12.5 22.5A23 23 0 0 1 39 10.2A21 21 0 0 0 13.5 36.5A23 23 0 0 1 12.5 22.5Z" fill="#f59e0b" opacity="0.9"/>
-                <path d="M35.5 17.5v18.8c0 4.2-3.4 7.7-7.7 7.7s-7.7-3.4-7.7-7.7 3.4-7.7 7.7-7.7c.7 0 1.3.1 2 .3v4.8c-.6-.2-1.3-.4-2-.4-1.6 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3V17.5h4.7zm0 0c.6 3.7 3.4 6.6 7.1 7.2v4.8c-2.8-.2-5.3-1.3-7.1-3.1v-8.9z" fill="#ffffff"/>
-              </svg>
-            </div>
-            <div>
-              <div class="menu-title" id="menuEditTitle">Chỉnh sửa số tiền &amp; xu</div>
-              <div class="menu-desc" id="menuEditDesc">Đổi VND / USD, nhập số dư xu hoặc tiền quy đổi 2 chiều.</div>
-            </div>
-          </button>
-
-          <button class="menu-card" onclick="showScreen('exchange')">
-            <div class="menu-icon pink">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>
-              </svg>
-            </div>
-            <div>
-              <div class="menu-title" id="menuExchangeTitle">Chuyển / Exchange</div>
-              <div class="menu-desc" id="menuExchangeDesc">Tìm @username TikTok, chọn mức xu nhanh và thực hiện Exchange.</div>
-            </div>
-          </button>
-
-          <!-- ADMIN ONLY MENU ITEM -->
-          <button class="menu-card" id="menuAdminMembers" style="display: none;" onclick="showScreen('admin')">
-            <div class="menu-icon blue">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
-            </div>
-            <div style="flex: 1; min-width: 0;">
-              <div class="menu-title" id="menuAdminTitle">Quản lý thành viên</div>
-              <div class="menu-desc" id="menuAdminDesc">Duyệt đăng ký mới, đổi mật khẩu, chỉnh sửa thông tin &amp; số xu thành viên.</div>
-            </div>
-            <span class="pending-count-pill" id="homePendingBadge" style="display: none;">0</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- SCREEN 2: EDIT MONEY & COINS -->
-      <div class="screen" id="screen-edit">
-        <div class="card">
-          <div class="balance-top" style="margin-bottom: 0;">
-            <span style="font-size: 13px; font-weight: 700;" id="lblTwoWay">Quy đổi 2 chiều</span>
-            <button class="currency-toggle" id="editCurrencyBtn" onclick="toggleCurrency()">VND</button>
-          </div>
-          <div style="font-size: 11px; color: var(--muted);" id="lblRateHint">
-            Tỷ giá cố định: <strong>1 xu = 120 VND</strong> · <strong>1 USD = 25,000 VND</strong>
-          </div>
-          <div class="field">
-            <label for="inputCoins" id="lblInputCoins" style="display:inline-flex;align-items:center;gap:6px;">
-              <svg class="coin-svg" width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <circle cx="32" cy="32" r="30" fill="#f3ec86"/>
-                <circle cx="32" cy="32" r="23" fill="#ffc800"/>
-                <path d="M12.5 22.5A23 23 0 0 1 39 10.2A21 21 0 0 0 13.5 36.5A23 23 0 0 1 12.5 22.5Z" fill="#f59e0b" opacity="0.9"/>
-                <path d="M35.5 17.5v18.8c0 4.2-3.4 7.7-7.7 7.7s-7.7-3.4-7.7-7.7 3.4-7.7 7.7-7.7c.7 0 1.3.1 2 .3v4.8c-.6-.2-1.3-.4-2-.4-1.6 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3V17.5h4.7zm0 0c.6 3.7 3.4 6.6 7.1 7.2v4.8c-2.8-.2-5.3-1.3-7.1-3.1v-8.9z" fill="#ffffff"/>
-              </svg>
-              <span>Số lượng xu (Coins)</span>
-            </label>
-            <input class="input" id="inputCoins" type="number" min="0" step="1" oninput="syncFromCoins()" />
-          </div>
-          <div class="field">
-            <label for="inputFiat" id="labelFiat">Số tiền tương ứng (VND)</label>
-            <input class="input" id="inputFiat" type="number" min="0" step="any" oninput="syncFromFiat()" />
-          </div>
-          <button class="btn-gold" id="btnSaveBalance" onclick="saveBalance()">Lưu số dư</button>
-        </div>
-      </div>
-
-      <!-- SCREEN 3: EXCHANGE / TRANSFER (Clean view: NO account/role/logout info) -->
-      <div class="screen" id="screen-exchange">
-        <div class="balance-card">
-          <div class="balance-top">
-            <span class="balance-label" id="lblExBalance">Số dư xu hiện tại</span>
-            <button class="currency-toggle" id="exCurrencyBtn" onclick="toggleCurrency()">VND</button>
-          </div>
-          <div class="balance-coins">
-            <svg class="coin-svg" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <circle cx="32" cy="32" r="30" fill="#f3ec86"/>
-              <circle cx="32" cy="32" r="23" fill="#ffc800"/>
-              <path d="M12.5 22.5A23 23 0 0 1 39 10.2A21 21 0 0 0 13.5 36.5A23 23 0 0 1 12.5 22.5Z" fill="#f59e0b" opacity="0.9"/>
-              <path d="M35.5 17.5v18.8c0 4.2-3.4 7.7-7.7 7.7s-7.7-3.4-7.7-7.7 3.4-7.7 7.7-7.7c.7 0 1.3.1 2 .3v4.8c-.6-.2-1.3-.4-2-.4-1.6 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3V17.5h4.7zm0 0c.6 3.7 3.4 6.6 7.1 7.2v4.8c-2.8-.2-5.3-1.3-7.1-3.1v-8.9z" fill="#ffffff"/>
-            </svg>
-            <span id="exCoinsText">0</span>
-          </div>
-          <div class="balance-fiat" id="exFiatText">0 ₫</div>
-        </div>
-
-        <div class="card">
-          <div style="font-size: 13px; font-weight: 700;" id="lblQuickPreset">Chọn nhanh số xu</div>
-          <div class="preset-grid" id="presetGrid"></div>
-          <div class="field">
-            <label for="customExchangeCoins" style="display:inline-flex;align-items:center;gap:6px;">
-              <svg class="coin-svg" width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <circle cx="32" cy="32" r="30" fill="#f3ec86"/>
-                <circle cx="32" cy="32" r="23" fill="#ffc800"/>
-                <path d="M12.5 22.5A23 23 0 0 1 39 10.2A21 21 0 0 0 13.5 36.5A23 23 0 0 1 12.5 22.5Z" fill="#f59e0b" opacity="0.9"/>
-                <path d="M35.5 17.5v18.8c0 4.2-3.4 7.7-7.7 7.7s-7.7-3.4-7.7-7.7 3.4-7.7 7.7-7.7c.7 0 1.3.1 2 .3v4.8c-.6-.2-1.3-.4-2-.4-1.6 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3V17.5h4.7zm0 0c.6 3.7 3.4 6.6 7.1 7.2v4.8c-2.8-.2-5.3-1.3-7.1-3.1v-8.9z" fill="#ffffff"/>
-              </svg>
-              <span id="lblCustomCoins">Hoặc nhập số xu tùy chỉnh</span>
-            </label>
-            <input class="input" id="customExchangeCoins" type="number" min="1" placeholder="Nhập số xu muốn chuyển" oninput="onCustomCoinInput()" />
-          </div>
-          <div id="exchangeSummary" style="font-size: 12px; color: var(--muted);"></div>
-        </div>
-
-        <!-- Restored TikTok ID Lookup / Search section right below coin selection -->
-        <div class="card">
-          <div class="field">
-            <label for="lookupInput" id="lblLookup">Tìm @username TikTok</label>
-            <div class="lookup-wrap">
-              <div style="display: flex; gap: 8px;">
-                <input class="input" id="lookupInput" placeholder="Nhập @username TikTok..." autocomplete="off" oninput="onLookupInput()" onfocus="onLookupInput()" onkeydown="if(event.key==='Enter') lookupUser()" />
-                <button class="btn-secondary" id="btnLookup" style="width: auto; white-space: nowrap; padding: 0 16px;" onclick="lookupUser()">Tìm</button>
-              </div>
-              <div id="lookupSuggestions" class="lookup-suggestions"></div>
-            </div>
-          </div>
-          <div id="lookupResult" class="lookup-result" style="display: none;"></div>
-          <button class="btn-primary" id="btnConfirmExchange" onclick="executeExchange()">Xác nhận Chuyển / Exchange</button>
-        </div>
-
-        <div class="card">
-          <div style="font-size: 13px; font-weight: 700;" id="lblHistoryTitle">Lịch sử giao dịch</div>
-          <div id="historyList" style="display: flex; flex-direction: column; gap: 8px;"></div>
-        </div>
-      </div>
-
-      <!-- SCREEN 4: ADMIN MEMBER MANAGEMENT -->
-      <div class="screen" id="screen-admin">
-        <div class="card">
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-            <span style="font-size: 14px; font-weight: 700;" id="lblAccountList">Danh sách tài khoản</span>
-            <button class="btn-gold" id="btnAddMember" style="width: auto; padding: 8px 12px; font-size: 12px;" onclick="openAddMemberModal()">+ Thêm thành viên</button>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-tab active" id="filterAll" onclick="setAdminFilter('all')">Tất cả</button>
-            <button class="filter-tab" id="filterPending" onclick="setAdminFilter('pending')">Chờ duyệt (0)</button>
-            <button class="filter-tab" id="filterApproved" onclick="setAdminFilter('approved')">Đã duyệt</button>
-          </div>
-          <input class="input" id="adminSearchInput" placeholder="Tìm theo tên đăng nhập hoặc biệt danh..." oninput="renderMembers()" />
-          <button class="btn-secondary" style="font-size:12px;" onclick="downloadPwaIcons()">Tải icon PWA vàng trắng (192 &amp; 512px)</button>
-        </div>
-
-        <div id="memberListContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
-      </div>
+      <button id="btnSubmit" class="btn-submit" type="button">Xác nhận Chuyển / Exchange</button>
+      <div id="alertBox" class="alert"></div>
     </div>
 
-    <!-- MODAL: EDIT / ADD MEMBER -->
-    <div class="modal-backdrop" id="memberModal">
-      <div class="modal">
-        <h3 id="modalTitle">Chỉnh sửa thành viên</h3>
-        <input type="hidden" id="modalMode" value="edit" />
-        <input type="hidden" id="modalOrigUsername" value="" />
-        <div class="field">
-          <label for="modalUsername" id="lblModalUser">Tên đăng nhập</label>
-          <input class="input" id="modalUsername" placeholder="vd: member01" />
-        </div>
-        <div class="field">
-          <label for="modalDisplayName" id="lblModalName">Họ tên / Biệt danh</label>
-          <input class="input" id="modalDisplayName" placeholder="Nhập họ tên" />
-        </div>
-        <div class="field">
-          <label for="modalPassword" id="lblModalPass">Mật khẩu (mới / hiện tại)</label>
-          <input class="input" id="modalPassword" placeholder="Nhập mật khẩu" />
-        </div>
-        <div class="field">
-          <label for="modalCoins" id="lblModalCoins">Số dư xu (Coins)</label>
-          <input class="input" id="modalCoins" type="number" min="0" step="1" />
-        </div>
-        <div class="field" id="modalStatusField">
-          <label for="modalStatus" id="lblModalStatus">Trạng thái tài khoản</label>
-          <select class="input" id="modalStatus">
-            <option value="pending" id="optStatusPending">Chờ duyệt</option>
-            <option value="approved" id="optStatusApproved">Đã duyệt</option>
-            <option value="rejected" id="optStatusRejected">Đã khóa / Từ chối</option>
-          </select>
-        </div>
-        <div id="modalAlert" class="alert"></div>
-        <div class="row-2">
-          <button class="btn-secondary" id="btnModalCancel" onclick="closeMemberModal()">Hủy</button>
-          <button class="btn-gold" id="btnModalSave" onclick="saveMemberModal()">Lưu thay đổi</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- MODAL: CONFIRM DELETE -->
-    <div class="modal-backdrop" id="deleteModal">
-      <div class="modal">
-        <h3 id="lblDeleteTitle">Xác nhận xóa tài khoản</h3>
-        <div id="deleteModalText" style="font-size: 13px; color: var(--muted); line-height: 1.4;"></div>
-        <div class="row-2">
-          <button class="btn-secondary" id="btnDeleteCancel" onclick="closeDeleteModal()">Hủy</button>
-          <button class="btn-primary" id="btnDeleteConfirm" onclick="confirmDeleteMember()">Xóa ngay</button>
-        </div>
-      </div>
+    <!-- Lịch sử giao dịch -->
+    <div class="card">
+      <div class="history-title">Lịch sử giao dịch</div>
+      <div id="historyList" class="history-list"></div>
     </div>
   </div>
 
   <script>
-    // Constants & Storage Keys
     const VND_PER_COIN = 120;
-    const VND_PER_USD = 26112.5;
-    const COIN_PRICE_VND = 120;
-    const USD_TO_VND_RATE = 26112.5;
-    const STORAGE_USERS = "tcc_users_v2";
-    const STORAGE_SESSION = "tcc_session_v2";
-    const STORAGE_CURRENCY = "tcc_currency_v2";
-    const STORAGE_HISTORY = "tcc_history_v2";
-    const STORAGE_LANG = "cc_lang";
     const PRESETS = [5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
+    const STORAGE_HISTORY = "tcc_history_clean_v1";
 
-    function coinIconSvg(size = 16) {
-      return `<svg class="coin-svg" width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="32" cy="32" r="30" fill="#f3ec86"/>
-        <circle cx="32" cy="32" r="23" fill="#ffc800"/>
-        <path d="M12.5 22.5A23 23 0 0 1 39 10.2A21 21 0 0 0 13.5 36.5A23 23 0 0 1 12.5 22.5Z" fill="#f59e0b" opacity="0.9"/>
-        <path d="M35.5 17.5v18.8c0 4.2-3.4 7.7-7.7 7.7s-7.7-3.4-7.7-7.7 3.4-7.7 7.7-7.7c.7 0 1.3.1 2 .3v4.8c-.6-.2-1.3-.4-2-.4-1.6 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3V17.5h4.7zm0 0c.6 3.7 3.4 6.6 7.1 7.2v4.8c-2.8-.2-5.3-1.3-7.1-3.1v-8.9z" fill="#ffffff"/>
-      </svg>`;
-    }
+    let selectedCoins = 50000;
 
-    // Export matching icon-192.png and icon-512.png for Netlify / PWABuilder
-    function downloadPwaIcons() {
-      const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
-        <rect width="64" height="64" fill="#0f1115"/>
-        <circle cx="32" cy="32" r="26" fill="#f3ec86"/>
-        <circle cx="32" cy="32" r="20" fill="#ffc800"/>
-        <path d="M15 24A20 20 0 0 1 38 13.2A18 18 0 0 0 16 36A20 20 0 0 1 15 24Z" fill="#f59e0b" opacity="0.9"/>
-        <path d="M35.2 19.5v16.3c0 3.7-3 6.7-6.7 6.7s-6.7-3-6.7-6.7 3-6.7 6.7-6.7c.6 0 1.1.1 1.7.2v4.2c-.5-.2-1.1-.3-1.7-.3-1.4 0-2.6 1.1-2.6 2.6s1.1 2.6 2.6 2.6 2.6-1.1 2.6-2.6V19.5h4.1zm0 0c.5 3.2 2.9 5.7 6.2 6.2v4.2c-2.4-.2-4.6-1.1-6.2-2.7v-7.7z" fill="#ffffff"/>
-      </svg>`;
-      [192, 512].forEach((size) => {
-        const img = new Image();
-        const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          canvas.width = canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, size, size);
-          const a = document.createElement("a");
-          a.download = `icon-${size}.png`;
-          a.href = canvas.toDataURL("image/png");
-          a.click();
-        };
-        img.src = url;
-      });
-    }
+    const presetGrid = document.getElementById("presetGrid");
+    const customCoins = document.getElementById("customCoins");
+    const summaryText = document.getElementById("summaryText");
+    const usernameInput = document.getElementById("usernameInput");
+    const btnSearch = document.getElementById("btnSearch");
+    const suggestBox = document.getElementById("suggestBox");
+    const btnSubmit = document.getElementById("btnSubmit");
+    const alertBox = document.getElementById("alertBox");
+    const historyList = document.getElementById("historyList");
 
-    // Translations (VI / EN)
-    const I18N = {
-      vi: {
-        back: "← Quay lại",
-        logout: "Đăng xuất",
-        roleAdmin: "ADMIN",
-        roleMember: "Thành viên",
-        authSubtitle: "Đăng nhập hoặc tạo tài khoản thành viên để tiếp tục",
-        tabLogin: "Đăng nhập",
-        tabRegister: "Đăng ký",
-        lblUsername: "Tên đăng nhập",
-        lblPassword: "Mật khẩu",
-        lblDisplayName: "Họ tên / Biệt danh",
-        lblConfirmPass: "Xác nhận mật khẩu",
-        phLoginUser: "Nhập tên đăng nhập",
-        phLoginPass: "Nhập mật khẩu",
-        phRegUser: "Không dấu, viết liền (vd: nam123)",
-        phRegName: "Ví dụ: Nguyễn Nam",
-        phRegPass: "Ít nhất 4 ký tự",
-        phRegConfirm: "Nhập lại mật khẩu",
-        btnLogin: "Đăng nhập",
-        btnRegister: "Tạo tài khoản",
-        errFillLogin: "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.",
-        errWrongCreds: "Sai tên đăng nhập hoặc mật khẩu.",
-        errPending: "Tài khoản của bạn đang chờ Admin phê duyệt. Vui lòng liên hệ quản trị viên.",
-        errRejected: "Tài khoản của bạn đã bị từ chối hoặc khóa.",
-        okLogin: "Đăng nhập thành công!",
-        errFillReg: "Vui lòng điền đầy đủ thông tin đăng ký.",
-        errUserFormat: "Tên đăng nhập 3–24 ký tự, không dấu và không có khoảng trắng.",
-        errPassLen: "Mật khẩu phải có ít nhất 4 ký tự.",
-        errPassMatch: "Mật khẩu xác nhận không khớp.",
-        errUserExists: "Tên đăng nhập này đã tồn tại.",
-        okRegisterPending: "Đăng ký thành công! Tài khoản của bạn đang chờ Admin phê duyệt mới có thể đăng nhập sử dụng ứng dụng.",
-        okLogout: "Đã đăng xuất.",
-        balanceLabel: "Số dư xu hiện tại",
-        menuEditTitle: "Chỉnh sửa số tiền & xu",
-        menuEditDesc: "Đổi VND / USD, nhập số dư xu hoặc tiền quy đổi 2 chiều.",
-        menuExchangeTitle: "Chuyển / Exchange",
-        menuExchangeDesc: "Tìm @username TikTok, chọn mức xu nhanh và thực hiện Exchange.",
-        menuAdminTitle: "Quản lý thành viên",
-        menuAdminDesc: "Duyệt đăng ký mới, đổi mật khẩu, chỉnh sửa thông tin & số xu thành viên.",
-        titleEdit: "Chỉnh sửa tiền & xu",
-        titleExchange: "Chuyển / Exchange",
-        titleAdmin: "Quản lý thành viên",
-        errNoAccess: "Bạn không có quyền truy cập mục này.",
-        lblTwoWay: "Quy đổi 2 chiều",
-        lblRateHint: "Tỷ giá cố định: <strong>1 xu = 120 VND</strong> · <strong>1 USD = 26,112.5 VND</strong>",
-        lblInputCoins: "Số lượng xu (Coins)",
-        lblFiatVND: "Số tiền tương ứng (VND)",
-        lblFiatUSD: "Số tiền tương ứng (USD)",
-        btnSaveBalance: "Lưu số dư",
-        okBalanceSaved: "Đã cập nhật số dư: {n} xu.",
-        lblLookup: "Tìm @username TikTok",
-        phLookup: "Nhập @username TikTok...",
-        btnLookup: "Tìm",
-        btnSearchRealTikTok: "Tìm trên TikTok ↗",
-        btnOpenRealTikTok: "Mở TikTok thật ↗",
-        selectPrefix: "Chọn",
-        foundText: "Đã tìm thấy",
-        followersUnit: "người theo dõi",
-        lblQuickPreset: "Chọn nhanh số xu",
-        lblCustomCoins: "Hoặc nhập số xu tùy chỉnh",
-        phCustomCoins: "Nhập số xu muốn chuyển",
-        summarySelected: "Số lượng chọn: {n} xu (≈ {f})",
-        summaryEmpty: "Vui lòng chọn hoặc nhập số xu.",
-        btnConfirmExchange: "Xác nhận Chuyển / Exchange",
-        errNeedRecipient: "Vui lòng nhập @username người nhận trước.",
-        errInvalidAmt: "Số xu chuyển phải lớn hơn 0.",
-        errInsufficient: "Số dư xu không đủ để thực hiện giao dịch.",
-        okExchanged: "Đã chuyển {n} xu tới {to}!",
-        lblHistoryTitle: "Lịch sử giao dịch",
-        emptyHistory: "Chưa có giao dịch nào.",
-        coinsUnit: "xu",
-        lblAccountList: "Danh sách tài khoản",
-        btnAddMember: "+ Thêm thành viên",
-        filterAll: "Tất cả",
-        filterPending: "Chờ duyệt ({n})",
-        filterApproved: "Đã duyệt",
-        phAdminSearch: "Tìm theo tên đăng nhập hoặc biệt danh...",
-        emptyMembers: "Không tìm thấy thành viên phù hợp.",
-        statusPending: "Chờ duyệt",
-        statusApproved: "Đã duyệt",
-        statusRejected: "Đã khóa",
-        btnApprove: "✓ Duyệt",
-        btnReject: "✕ Từ chối",
-        lblPasswordShort: "Mật khẩu",
-        btnShow: "Hiện",
-        btnHide: "Ẩn",
-        btnEdit: "Chỉnh sửa",
-        btnDelete: "Xóa",
-        okApproved: "Đã phê duyệt tài khoản @{u}",
-        errRejectedAdmin: "Đã từ chối / khóa tài khoản @{u}",
-        modalAddTitle: "Thêm thành viên mới",
-        modalEditTitle: "Chỉnh sửa @{u}",
-        lblModalPass: "Mật khẩu (mới / hiện tại)",
-        lblModalStatus: "Trạng thái tài khoản",
-        optStatusRejected: "Đã khóa / Từ chối",
-        btnCancel: "Hủy",
-        btnSaveChanges: "Lưu thay đổi",
-        errModalFill: "Vui lòng nhập đầy đủ họ tên và mật khẩu.",
-        okAddedMember: "Đã thêm thành viên @{u}",
-        okUpdatedMember: "Đã cập nhật tài khoản @{u}",
-        lblDeleteTitle: "Xác nhận xóa tài khoản",
-        deleteConfirmText: "Bạn có chắc chắn muốn xóa tài khoản @{u}? Hành động này không thể hoàn tác.",
-        btnDeleteConfirm: "Xóa ngay",
-        okDeleted: "Đã xóa tài khoản @{u}"
-      },
-      en: {
-        back: "← Back",
-        logout: "Log out",
-        roleAdmin: "ADMIN",
-        roleMember: "Member",
-        authSubtitle: "Log in or create a member account to continue",
-        tabLogin: "Log in",
-        tabRegister: "Register",
-        lblUsername: "Username",
-        lblPassword: "Password",
-        lblDisplayName: "Full name / Nickname",
-        lblConfirmPass: "Confirm password",
-        phLoginUser: "Enter username",
-        phLoginPass: "Enter password",
-        phRegUser: "No spaces, letters/numbers (e.g. alex99)",
-        phRegName: "e.g. Alex Nguyen",
-        phRegPass: "At least 4 characters",
-        phRegConfirm: "Re-enter password",
-        btnLogin: "Log in",
-        btnRegister: "Create account",
-        errFillLogin: "Please enter both username and password.",
-        errWrongCreds: "Invalid username or password.",
-        errPending: "Your account is awaiting Admin approval. Please contact the administrator.",
-        errRejected: "Your account has been rejected or locked.",
-        okLogin: "Logged in successfully!",
-        errFillReg: "Please fill in all registration fields.",
-        errUserFormat: "Username must be 3–24 characters with no spaces or accents.",
-        errPassLen: "Password must be at least 4 characters.",
-        errPassMatch: "Confirmation password does not match.",
-        errUserExists: "This username already exists.",
-        okRegisterPending: "Registration successful! Your account is awaiting Admin approval before you can log in.",
-        okLogout: "Logged out.",
-        balanceLabel: "Current coin balance",
-        menuEditTitle: "Edit money & coins",
-        menuEditDesc: "Switch VND / USD, enter coin balance or convert two-way.",
-        menuExchangeTitle: "Transfer / Exchange",
-        menuExchangeDesc: "Look up TikTok @username, pick preset coins and exchange.",
-        menuAdminTitle: "Member Management",
-        menuAdminDesc: "Approve new signups, edit passwords, details & coin balances.",
-        titleEdit: "Edit money & coins",
-        titleExchange: "Transfer / Exchange",
-        titleAdmin: "Member Management",
-        errNoAccess: "You do not have permission to access this section.",
-        lblTwoWay: "Two-way converter",
-        lblRateHint: "Fixed rate: <strong>1 coin = 120 VND (≈ $0.004596)</strong> · <strong>1 USD = 26,112.5 VND</strong>",
-        lblInputCoins: "Coin amount (Coins)",
-        lblFiatVND: "Equivalent amount (VND)",
-        lblFiatUSD: "Equivalent amount (USD)",
-        btnSaveBalance: "Save balance",
-        okBalanceSaved: "Balance updated: {n} coins.",
-        lblLookup: "Find TikTok @username",
-        phLookup: "Enter TikTok @username...",
-        btnLookup: "Search",
-        btnSearchRealTikTok: "Search on TikTok ↗",
-        btnOpenRealTikTok: "Open on TikTok ↗",
-        selectPrefix: "Select",
-        foundText: "Found",
-        followersUnit: "followers",
-        lblQuickPreset: "Quick coin amounts",
-        lblCustomCoins: "Or enter custom coin amount",
-        phCustomCoins: "Enter coins to transfer",
-        summarySelected: "Selected amount: {n} coins (≈ {f})",
-        summaryEmpty: "Please select or enter a coin amount.",
-        btnConfirmExchange: "Confirm Transfer / Exchange",
-        errNeedRecipient: "Please enter the recipient @username first.",
-        errInvalidAmt: "Transfer amount must be greater than 0.",
-        errInsufficient: "Insufficient coin balance for this transaction.",
-        okExchanged: "Transferred {n} coins to {to}!",
-        lblHistoryTitle: "Transaction history",
-        emptyHistory: "No transactions yet.",
-        coinsUnit: "coins",
-        lblAccountList: "Account list",
-        btnAddMember: "+ Add member",
-        filterAll: "All",
-        filterPending: "Pending ({n})",
-        filterApproved: "Approved",
-        phAdminSearch: "Search by username or nickname...",
-        emptyMembers: "No matching members found.",
-        statusPending: "Pending",
-        statusApproved: "Approved",
-        statusRejected: "Locked",
-        btnApprove: "✓ Approve",
-        btnReject: "✕ Reject",
-        lblPasswordShort: "Password",
-        btnShow: "Show",
-        btnHide: "Hide",
-        btnEdit: "Edit",
-        btnDelete: "Delete",
-        okApproved: "Approved account @{u}",
-        errRejectedAdmin: "Rejected / locked account @{u}",
-        modalAddTitle: "Add new member",
-        modalEditTitle: "Edit @{u}",
-        lblModalPass: "Password (new / current)",
-        lblModalStatus: "Account status",
-        optStatusRejected: "Locked / Rejected",
-        btnCancel: "Cancel",
-        btnSaveChanges: "Save changes",
-        errModalFill: "Please enter both display name and password.",
-        okAddedMember: "Added member @{u}",
-        okUpdatedMember: "Updated account @{u}",
-        lblDeleteTitle: "Confirm account deletion",
-        deleteConfirmText: "Are you sure you want to delete @{u}? This action cannot be undone.",
-        btnDeleteConfirm: "Delete now",
-        okDeleted: "Deleted account @{u}"
-      }
-    };
-
-    let lang = "vi";
-    let users = [];
-    let currentUser = null;
-    let currency = "VND";
-    let historyList = [];
-    let selectedPreset = 50000;
-    let lookedUpUser = null;
-    let revealedPasswords = {};
-    let pendingDeleteUsername = "";
-    let adminFilter = "all";
-    let currentScreen = "auth";
-
-    // Built-in suggested TikTok accounts for real-time typeahead search
-    const SUGGESTED_TIKTOK_ACCOUNTS = [
-      { handle: "@linh.ka", name: "Linh Ka", followers: "2.4M", color: "linear-gradient(135deg, #fe2c55, #ff7a90)" },
-      { handle: "@mixigaming", name: "MixiGaming", followers: "7.8M", color: "linear-gradient(135deg, #3b82f6, #60a5fa)" },
-      { handle: "@datvilla94", name: "Đạt Villa", followers: "7.5M", color: "linear-gradient(135deg, #f59e0b, #fcd34d)" },
-      { handle: "@lebong95", name: "Lê Bống", followers: "9.6M", color: "linear-gradient(135deg, #8b5cf6, #c084fc)" },
-      { handle: "@nguyenthanh", name: "Nguyễn Thành", followers: "482K", color: "linear-gradient(135deg, #10b981, #34d399)" },
-      { handle: "@tienbip", name: "Tiến Bịp", followers: "1.1M", color: "linear-gradient(135deg, #ef4444, #f87171)" },
-      { handle: "@khaby.lame", name: "Khabane Lame", followers: "162.8M", color: "linear-gradient(135deg, #06b6d4, #67e8f9)" },
-      { handle: "@tiktok", name: "TikTok", followers: "86.5M", color: "linear-gradient(135deg, #111827, #fe2c55)" },
-      { handle: "@charlidamelio", name: "Charli D'Amelio", followers: "155.7M", color: "linear-gradient(135deg, #ec4899, #f472b6)" },
-      { handle: "@mrbeast", name: "MrBeast", followers: "105.2M", color: "linear-gradient(135deg, #0ea5e9, #38bdf8)" }
-    ];
-
-    function t(key, vars = {}) {
-      let str = (I18N[lang] && I18N[lang][key]) || I18N.vi[key] || key;
-      Object.keys(vars).forEach((k) => {
-        str = str.replace(new RegExp(`\\{${k}\\}`, "g"), vars[k]);
-      });
-      return str;
-    }
-
-    // Load & Seed Default Data
-    function initData() {
-      lang = localStorage.getItem(STORAGE_LANG) === "en" ? "en" : "vi";
-
-      try {
-        const rawUsers = localStorage.getItem(STORAGE_USERS);
-        users = rawUsers ? JSON.parse(rawUsers) : [];
-      } catch (e) {
-        users = [];
-      }
-
-      users = users.map((u) => ({
-        ...u,
-        status: u.status || "approved"
-      }));
-
-      const existingAdmin = users.find((u) => u.username === "admin");
-      if (!existingAdmin) {
-        users.unshift({
-          username: "admin",
-          password: "admin99",
-          displayName: "Quản trị viên",
-          role: "admin",
-          status: "approved",
-          coins: 1250000
-        });
-      } else {
-        existingAdmin.role = "admin";
-        existingAdmin.status = "approved";
-      }
-      saveUsers();
-
-      currency = localStorage.getItem(STORAGE_CURRENCY) === "USD" ? "USD" : "VND";
-
-      try {
-        const rawHistory = localStorage.getItem(STORAGE_HISTORY);
-        historyList = rawHistory ? JSON.parse(rawHistory) : [];
-      } catch (e) {
-        historyList = [];
-      }
-
-      const savedSession = localStorage.getItem(STORAGE_SESSION);
-      if (savedSession) {
-        const found = users.find((u) => u.username === savedSession && u.status === "approved");
-        if (found) {
-          currentUser = found;
-        } else {
-          localStorage.removeItem(STORAGE_SESSION);
-        }
-      }
-
-      applyLanguage();
-      renderPresets();
-      updateUI();
-    }
-
-    function setLanguage(nextLang) {
-      lang = nextLang === "en" ? "en" : "vi";
-      currency = lang === "en" ? "USD" : "VND";
-      localStorage.setItem(STORAGE_LANG, lang);
-      localStorage.setItem(STORAGE_CURRENCY, currency);
-      applyLanguage();
-      updateBalanceDisplays();
-      prepareEditScreen();
-      renderPresets();
-      updateExchangeSummary();
-      renderHistory();
-      renderMembers();
-    }
-
-    function applyLanguage() {
-      document.documentElement.lang = lang;
-      document.getElementById("langBtnVi").classList.toggle("active", lang === "vi");
-      document.getElementById("langBtnEn").classList.toggle("active", lang === "en");
-
-      document.getElementById("btnBack").textContent = t("back");
-      document.getElementById("btnLogout").textContent = t("logout");
-
-      // Auth screen
-      document.getElementById("authSubtitle").textContent = t("authSubtitle");
-      document.getElementById("tabLogin").textContent = t("tabLogin");
-      document.getElementById("tabRegister").textContent = t("tabRegister");
-      document.getElementById("lblLoginUser").textContent = t("lblUsername");
-      document.getElementById("loginUsername").placeholder = t("phLoginUser");
-      document.getElementById("lblLoginPass").textContent = t("lblPassword");
-      document.getElementById("loginPassword").placeholder = t("phLoginPass");
-      document.getElementById("btnLoginSubmit").textContent = t("btnLogin");
-
-      document.getElementById("lblRegUser").textContent = t("lblUsername");
-      document.getElementById("regUsername").placeholder = t("phRegUser");
-      document.getElementById("lblRegName").textContent = t("lblDisplayName");
-      document.getElementById("regDisplayName").placeholder = t("phRegName");
-      document.getElementById("lblRegPass").textContent = t("lblPassword");
-      document.getElementById("regPassword").placeholder = t("phRegPass");
-      document.getElementById("lblRegConfirm").textContent = t("lblConfirmPass");
-      document.getElementById("regConfirm").placeholder = t("phRegConfirm");
-      document.getElementById("btnRegSubmit").textContent = t("btnRegister");
-
-      // Home screen
-      document.getElementById("lblHomeBalance").textContent = t("balanceLabel");
-      document.getElementById("menuEditTitle").textContent = t("menuEditTitle");
-      document.getElementById("menuEditDesc").textContent = t("menuEditDesc");
-      document.getElementById("menuExchangeTitle").textContent = t("menuExchangeTitle");
-      document.getElementById("menuExchangeDesc").textContent = t("menuExchangeDesc");
-      document.getElementById("menuAdminTitle").textContent = t("menuAdminTitle");
-      document.getElementById("menuAdminDesc").textContent = t("menuAdminDesc");
-
-      // Edit screen
-      document.getElementById("lblTwoWay").textContent = t("lblTwoWay");
-      document.getElementById("lblRateHint").innerHTML = t("lblRateHint");
-      document.getElementById("lblInputCoins").textContent = t("lblInputCoins");
-      document.getElementById("labelFiat").textContent = currency === "USD" ? t("lblFiatUSD") : t("lblFiatVND");
-      document.getElementById("btnSaveBalance").textContent = t("btnSaveBalance");
-
-      // Exchange screen
-      document.getElementById("lblExBalance").textContent = t("balanceLabel");
-      document.getElementById("lblLookup").textContent = t("lblLookup");
-      document.getElementById("lookupInput").placeholder = t("phLookup");
-      document.getElementById("btnLookup").textContent = t("btnLookup");
-      document.getElementById("lblQuickPreset").textContent = t("lblQuickPreset");
-      document.getElementById("lblCustomCoins").textContent = t("lblCustomCoins");
-      document.getElementById("customExchangeCoins").placeholder = t("phCustomCoins");
-      document.getElementById("btnConfirmExchange").textContent = t("btnConfirmExchange");
-      document.getElementById("lblHistoryTitle").textContent = t("lblHistoryTitle");
-
-      // Admin screen
-      document.getElementById("lblAccountList").textContent = t("lblAccountList");
-      document.getElementById("btnAddMember").textContent = t("btnAddMember");
-      document.getElementById("filterAll").textContent = t("filterAll");
-      document.getElementById("filterApproved").textContent = t("filterApproved");
-      document.getElementById("adminSearchInput").placeholder = t("phAdminSearch");
-
-      // Modals
-      document.getElementById("lblModalUser").textContent = t("lblUsername");
-      document.getElementById("lblModalName").textContent = t("lblDisplayName");
-      document.getElementById("lblModalPass").textContent = t("lblModalPass");
-      document.getElementById("lblModalCoins").textContent = t("lblInputCoins");
-      document.getElementById("lblModalStatus").textContent = t("lblModalStatus");
-      document.getElementById("optStatusPending").textContent = t("statusPending");
-      document.getElementById("optStatusApproved").textContent = t("statusApproved");
-      document.getElementById("optStatusRejected").textContent = t("optStatusRejected");
-      document.getElementById("btnModalCancel").textContent = t("btnCancel");
-      document.getElementById("btnModalSave").textContent = t("btnSaveChanges");
-      document.getElementById("lblDeleteTitle").textContent = t("lblDeleteTitle");
-      document.getElementById("btnDeleteCancel").textContent = t("btnCancel");
-      document.getElementById("btnDeleteConfirm").textContent = t("btnDeleteConfirm");
-
-      // Update dynamic text
-      if (currentUser) {
-        const badge = document.getElementById("userRoleBadge");
-        badge.textContent = currentUser.role === "admin" ? t("roleAdmin") : t("roleMember");
-      }
-      updateHeaderTitle(currentScreen);
-      updatePendingBadges();
-      updateExchangeSummary();
-      renderLookupBox();
-      renderHistory();
-      renderMembers();
-    }
-
-    function saveUsers() {
-      localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
-    }
-
-    function saveHistory() {
-      localStorage.setItem(STORAGE_HISTORY, JSON.stringify(historyList));
-    }
-
-    // Helpers
-    function formatNumber(n) {
+    function fmtNum(n) {
       return Number(n || 0).toLocaleString("en-US");
     }
 
-    function formatMoney(vndAmount) {
-      const vnd = Number(vndAmount || 0);
-      if (currency === "USD") {
-        const usd = vnd / USD_TO_VND_RATE;
-        return "$" + usd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      }
-      return Math.round(vnd).toLocaleString("vi-VN") + " ₫";
+    function fmtVnd(n) {
+      return Number(n || 0).toLocaleString("vi-VN") + " đ";
     }
 
-    function formatFiat(coins) {
-      return formatMoney(Number(coins || 0) * COIN_PRICE_VND);
+    function cleanUsername(val) {
+      return (val || "")
+        .trim()
+        .replace(/^@+/, "")
+        .replace(/\s+/g, "")
+        .toLowerCase();
     }
 
-    function showGlobalAlert(msg, type = "ok") {
-      const el = document.getElementById("globalAlert");
-      el.textContent = msg;
-      el.className = "alert show " + type;
-      setTimeout(() => {
-        el.className = "alert";
-      }, 3200);
-    }
-
-    function setInlineAlert(id, msg, type = "err") {
-      const el = document.getElementById(id);
-      if (!msg) {
-        el.className = "alert";
-        el.textContent = "";
-        return;
-      }
-      el.textContent = msg;
-      el.className = "alert show " + type;
-    }
-
-    // Auth Logic
-    function switchAuthTab(tab) {
-      const isLogin = tab === "login";
-      document.getElementById("tabLogin").classList.toggle("active", isLogin);
-      document.getElementById("tabRegister").classList.toggle("active", !isLogin);
-      document.getElementById("loginForm").style.display = isLogin ? "flex" : "none";
-      document.getElementById("registerForm").style.display = isLogin ? "none" : "flex";
-      setInlineAlert("authAlertLogin", "");
-      setInlineAlert("authAlertReg", "");
-    }
-
-    function handleLogin() {
-      const username = document.getElementById("loginUsername").value.trim().toLowerCase();
-      const password = document.getElementById("loginPassword").value;
-
-      if (!username || !password) {
-        setInlineAlert("authAlertLogin", t("errFillLogin"), "err");
-        return;
-      }
-
-      const found = users.find((u) => u.username.toLowerCase() === username && u.password === password);
-      if (!found) {
-        setInlineAlert("authAlertLogin", t("errWrongCreds"), "err");
-        return;
-      }
-
-      if (found.status === "pending") {
-        setInlineAlert("authAlertLogin", t("errPending"), "err");
-        return;
-      }
-
-      if (found.status === "rejected") {
-        setInlineAlert("authAlertLogin", t("errRejected"), "err");
-        return;
-      }
-
-      currentUser = found;
-      localStorage.setItem(STORAGE_SESSION, found.username);
-      document.getElementById("loginPassword").value = "";
-      setInlineAlert("authAlertLogin", "");
-      updateUI();
-      showGlobalAlert(t("okLogin"), "ok");
-    }
-
-    function handleRegister() {
-      const username = document.getElementById("regUsername").value.trim().toLowerCase();
-      const displayName = document.getElementById("regDisplayName").value.trim();
-      const password = document.getElementById("regPassword").value;
-      const confirm = document.getElementById("regConfirm").value;
-
-      if (!username || !displayName || !password || !confirm) {
-        setInlineAlert("authAlertReg", t("errFillReg"), "err");
-        return;
-      }
-      if (!/^[a-z0-9._-]{3,24}$/.test(username)) {
-        setInlineAlert("authAlertReg", t("errUserFormat"), "err");
-        return;
-      }
-      if (password.length < 4) {
-        setInlineAlert("authAlertReg", t("errPassLen"), "err");
-        return;
-      }
-      if (password !== confirm) {
-        setInlineAlert("authAlertReg", t("errPassMatch"), "err");
-        return;
-      }
-      if (users.some((u) => u.username.toLowerCase() === username)) {
-        setInlineAlert("authAlertReg", t("errUserExists"), "err");
-        return;
-      }
-
-      users.push({
-        username,
-        displayName,
-        password,
-        role: "member",
-        status: "pending",
-        coins: 50000
-      });
-      saveUsers();
-
-      document.getElementById("regUsername").value = "";
-      document.getElementById("regDisplayName").value = "";
-      document.getElementById("regPassword").value = "";
-      document.getElementById("regConfirm").value = "";
-      setInlineAlert("authAlertReg", t("okRegisterPending"), "ok");
-    }
-
-    function logout() {
-      currentUser = null;
-      localStorage.removeItem(STORAGE_SESSION);
-      revealedPasswords = {};
-      updateUI();
-      switchAuthTab("login");
-      showGlobalAlert(t("okLogout"), "ok");
-    }
-
-    // Navigation & UI Refresh
-    function updateBalanceDisplays() {
-      if (!currentUser) return;
-      const coinsFormatted = formatNumber(currentUser.coins);
-      const fiatFormatted = formatFiat(currentUser.coins);
-      document.getElementById("homeCoinsText").textContent = coinsFormatted;
-      document.getElementById("homeFiatText").textContent = fiatFormatted;
-      document.getElementById("exCoinsText").textContent = coinsFormatted;
-      document.getElementById("exFiatText").textContent = fiatFormatted;
-      document.getElementById("headerCurrencyBtn").textContent = currency;
-      document.getElementById("homeCurrencyBtn").textContent = currency;
-      document.getElementById("editCurrencyBtn").textContent = currency;
-      document.getElementById("exCurrencyBtn").textContent = currency;
-    }
-
-    function updateUI() {
-      if (!currentUser) {
-        showScreen("auth");
-        return;
-      }
-
-      currentUser = users.find((u) => u.username === currentUser.username) || currentUser;
-
-      const isAdmin = currentUser.role === "admin";
-      document.getElementById("userDisplayName").textContent = currentUser.displayName;
-      document.getElementById("userUsernameSub").textContent = "@" + currentUser.username;
-      const avatar = document.getElementById("userAvatar");
-      avatar.textContent = (currentUser.displayName || "U").charAt(0).toUpperCase();
-      avatar.className = isAdmin ? "avatar admin-av" : "avatar";
-
-      const badge = document.getElementById("userRoleBadge");
-      badge.textContent = isAdmin ? t("roleAdmin") : t("roleMember");
-      badge.className = isAdmin ? "badge badge-admin" : "badge badge-member";
-
-      document.getElementById("menuAdminMembers").style.display = isAdmin ? "flex" : "none";
-      updatePendingBadges();
-      updateBalanceDisplays();
-
-      showScreen("home");
-    }
-
-    function updatePendingBadges() {
-      const pendingCount = users.filter((u) => u.status === "pending").length;
-      const homeBadge = document.getElementById("homePendingBadge");
-      if (homeBadge) {
-        homeBadge.textContent = pendingCount;
-        homeBadge.style.display = pendingCount > 0 ? "inline-flex" : "none";
-      }
-      const filterPendingBtn = document.getElementById("filterPending");
-      if (filterPendingBtn) {
-        filterPendingBtn.textContent = t("filterPending", { n: pendingCount });
-      }
-    }
-
-    function updateHeaderTitle(name) {
-      const title = document.getElementById("headerTitle");
-      if (name === "auth" || name === "home") {
-        title.textContent = "TikTok Coins Center";
-      } else if (name === "edit") {
-        title.textContent = t("titleEdit");
-      } else if (name === "exchange") {
-        title.textContent = t("titleExchange");
-      } else if (name === "admin") {
-        title.textContent = t("titleAdmin");
-      }
-    }
-
-    function showScreen(name) {
-      currentScreen = name;
-      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
-      const target = document.getElementById("screen-" + name);
-      if (target) target.classList.add("active");
-
-      const backBtn = document.getElementById("btnBack");
-      const userBar = document.getElementById("userBar");
-      const langToggle = document.getElementById("langToggle");
-      const headerCurrencyBtn = document.getElementById("headerCurrencyBtn");
-
-      updateHeaderTitle(name);
-
-      if (name === "auth") {
-        backBtn.style.visibility = "hidden";
-        userBar.style.display = "none";
-        langToggle.style.display = "inline-flex";
-        headerCurrencyBtn.style.display = "none";
-      } else if (name === "home") {
-        backBtn.style.visibility = "hidden";
-        userBar.style.display = currentUser ? "flex" : "none";
-        langToggle.style.display = "inline-flex";
-        headerCurrencyBtn.style.display = "none";
-        updatePendingBadges();
-        updateBalanceDisplays();
-      } else if (name === "edit") {
-        backBtn.style.visibility = "visible";
-        userBar.style.display = currentUser ? "flex" : "none";
-        langToggle.style.display = "none";
-        headerCurrencyBtn.style.display = "inline-flex";
-        prepareEditScreen();
-      } else if (name === "exchange") {
-        // Clean Transfer / Exchange view: HIDE user info bar, role badge, logout button
-        backBtn.style.visibility = "visible";
-        userBar.style.display = "none";
-        langToggle.style.display = "none";
-        headerCurrencyBtn.style.display = "none";
-        updateBalanceDisplays();
-        updateExchangeSummary();
-        renderHistory();
-      } else if (name === "admin") {
-        if (!currentUser || currentUser.role !== "admin") {
-          showGlobalAlert(t("errNoAccess"), "err");
-          showScreen("home");
-          return;
-        }
-        backBtn.style.visibility = "visible";
-        userBar.style.display = "flex";
-        langToggle.style.display = "none";
-        headerCurrencyBtn.style.display = "inline-flex";
-        renderMembers();
-      }
-    }
-
-    function toggleCurrency() {
-      currency = currency === "VND" ? "USD" : "VND";
-      localStorage.setItem(STORAGE_CURRENCY, currency);
-      updateBalanceDisplays();
-      prepareEditScreen();
-      renderPresets();
-      updateExchangeSummary();
-    }
-
-    // Screen 2: Edit Money & Coins
-    function prepareEditScreen() {
-      if (!currentUser) return;
-      document.getElementById("labelFiat").textContent = currency === "USD" ? t("lblFiatUSD") : t("lblFiatVND");
-      document.getElementById("inputCoins").value = currentUser.coins;
-      syncFromCoins();
-    }
-
-    function syncFromCoins() {
-      const coins = Math.max(0, parseFloat(document.getElementById("inputCoins").value) || 0);
-      const vnd = coins * VND_PER_COIN;
-      document.getElementById("inputFiat").value =
-        currency === "USD" ? (vnd / VND_PER_USD).toFixed(2) : Math.round(vnd);
-    }
-
-    function syncFromFiat() {
-      const fiat = Math.max(0, parseFloat(document.getElementById("inputFiat").value) || 0);
-      const vnd = currency === "USD" ? fiat * VND_PER_USD : fiat;
-      document.getElementById("inputCoins").value = Math.round(vnd / VND_PER_COIN);
-    }
-
-    function saveBalance() {
-      if (!currentUser) return;
-      const newCoins = Math.max(0, Math.round(parseFloat(document.getElementById("inputCoins").value) || 0));
-      currentUser.coins = newCoins;
-      saveUsers();
-      updateBalanceDisplays();
-      showGlobalAlert(t("okBalanceSaved", { n: formatNumber(newCoins) }), "ok");
-      showScreen("home");
-    }
-
-    // Screen 3: Exchange / Transfer
-    function openRealTikTokSearch() {
-      const raw = document.getElementById("lookupInput").value.trim().replace(/^@+/, "");
-      const url = raw
-        ? `https://www.tiktok.com/search/user?q=${encodeURIComponent(raw)}`
-        : "https://www.tiktok.com/search/user";
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-
-    function buildDynamicAccount(raw) {
-      const clean = raw.replace(/^@+/, "");
-      let hash = 0;
-      for (let i = 0; i < clean.length; i++) {
-        hash = (hash * 31 + clean.charCodeAt(i)) % 950000;
-      }
-      const followers = (12000 + hash).toLocaleString("en-US");
-      const colors = [
-        "linear-gradient(135deg, #fe2c55, #ff7a90)",
-        "linear-gradient(135deg, #3b82f6, #60a5fa)",
-        "linear-gradient(135deg, #10b981, #34d399)",
-        "linear-gradient(135deg, #f59e0b, #fcd34d)",
-        "linear-gradient(135deg, #8b5cf6, #c084fc)"
-      ];
-      return {
-        handle: "@" + clean,
-        name: clean.charAt(0).toUpperCase() + clean.slice(1),
-        followers,
-        color: colors[hash % colors.length]
-      };
-    }
-
-    function onLookupInput() {
-      const input = document.getElementById("lookupInput");
-      const dropdown = document.getElementById("lookupSuggestions");
-      if (!input || !dropdown) return;
-
-      const raw = input.value.trim().replace(/^@+/, "");
-      if (!raw) {
-        dropdown.classList.remove("open");
-        dropdown.innerHTML = "";
-        return;
-      }
-
-      const q = raw.toLowerCase();
-      const matches = SUGGESTED_TIKTOK_ACCOUNTS.filter(
-        (acc) =>
-          acc.handle.toLowerCase().includes(q) ||
-          acc.name.toLowerCase().includes(q)
-      );
-
-      const exactExists = matches.some(
-        (acc) => acc.handle.replace(/^@+/, "").toLowerCase() === q
-      );
-
-      let html = "";
-      if (!exactExists) {
-        const dynamicAcc = buildDynamicAccount(raw);
-        const realUrl = `https://www.tiktok.com/@${encodeURIComponent(raw)}`;
-        html += `
-          <div class="suggestion-item" onclick="selectSuggestedUser('${escapeAttr(dynamicAcc.handle)}', '${escapeAttr(dynamicAcc.name)}', '${escapeAttr(dynamicAcc.followers)}', '${escapeAttr(dynamicAcc.color)}')">
-            <div class="avatar" style="width:32px;height:32px;font-size:13px;background:${dynamicAcc.color};color:#fff;">${escapeHtml(dynamicAcc.name.charAt(0).toUpperCase())}</div>
-            <div class="suggestion-meta">
-              <div class="suggestion-name">${t("selectPrefix")} ${escapeHtml(dynamicAcc.handle)}</div>
-              <div class="suggestion-sub">${escapeHtml(dynamicAcc.followers)} ${t("followersUnit")}</div>
-            </div>
-            <a href="${realUrl}" target="_blank" rel="noopener noreferrer" class="icon-btn" style="padding:3px 7px;font-size:10px;text-decoration:none;color:var(--gold);border-color:var(--admin-line);" onclick="event.stopPropagation()">TikTok ↗</a>
-          </div>
-        `;
-      }
-
-      html += matches.map((acc) => {
-        const cleanHandle = acc.handle.replace(/^@+/, "");
-        const realUrl = `https://www.tiktok.com/@${encodeURIComponent(cleanHandle)}`;
-        return `
-          <div class="suggestion-item" onclick="selectSuggestedUser('${escapeAttr(acc.handle)}', '${escapeAttr(acc.name)}', '${escapeAttr(acc.followers)}', '${escapeAttr(acc.color)}')">
-            <div class="avatar" style="width:32px;height:32px;font-size:13px;background:${acc.color};color:#fff;">${escapeHtml(acc.name.charAt(0).toUpperCase())}</div>
-            <div class="suggestion-meta">
-              <div class="suggestion-name">${escapeHtml(acc.name)}</div>
-              <div class="suggestion-sub">${escapeHtml(acc.handle)} · ${escapeHtml(acc.followers)} ${t("followersUnit")}</div>
-            </div>
-            <a href="${realUrl}" target="_blank" rel="noopener noreferrer" class="icon-btn" style="padding:3px 7px;font-size:10px;text-decoration:none;color:var(--gold);border-color:var(--admin-line);" onclick="event.stopPropagation()">TikTok ↗</a>
-          </div>
-        `;
-      }).join("");
-
-      dropdown.innerHTML = html;
-      dropdown.classList.add("open");
-    }
-
-    function selectSuggestedUser(handle, name, followers, color) {
-      document.getElementById("lookupInput").value = handle;
-      const dropdown = document.getElementById("lookupSuggestions");
-      if (dropdown) {
-        dropdown.classList.remove("open");
-        dropdown.innerHTML = "";
-      }
-      lookedUpUser = { handle, name, followers, color };
-      renderLookupBox();
-    }
-
-    function lookupUser() {
-      const raw = document.getElementById("lookupInput").value.trim().replace(/^@+/, "");
-      const dropdown = document.getElementById("lookupSuggestions");
-      if (dropdown) {
-        dropdown.classList.remove("open");
-        dropdown.innerHTML = "";
-      }
-      if (!raw) {
-        lookedUpUser = null;
-        renderLookupBox();
-        return;
-      }
-      const q = raw.toLowerCase();
-      const matched = SUGGESTED_TIKTOK_ACCOUNTS.find(
-        (acc) => acc.handle.replace(/^@+/, "").toLowerCase() === q
-      );
-      lookedUpUser = matched ? { ...matched } : buildDynamicAccount(raw);
-      renderLookupBox();
-    }
-
-    // Close autocomplete dropdown when clicking outside
-    document.addEventListener("click", (e) => {
-      const wrap = document.querySelector(".lookup-wrap");
-      const dropdown = document.getElementById("lookupSuggestions");
-      if (wrap && dropdown && !wrap.contains(e.target)) {
-        dropdown.classList.remove("open");
-      }
-    });
-
-    function renderLookupBox() {
-      const box = document.getElementById("lookupResult");
-      if (!lookedUpUser) {
-        box.style.display = "none";
-        return;
-      }
-      box.style.display = "flex";
-      box.innerHTML = `
-        <div class="avatar" style="width:38px;height:38px;font-size:15px;background:${lookedUpUser.color};color:#fff;">${escapeHtml(lookedUpUser.name.charAt(0).toUpperCase())}</div>
-        <div style="flex:1;min-width:0;">
-          <div style="font-weight:700;display:flex;align-items:center;gap:6px;">
-            <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(lookedUpUser.name)}</span>
-            <span class="badge badge-approved">${t("foundText")}</span>
-          </div>
-          <div style="font-size:11px;color:var(--muted);margin-top:2px;">${escapeHtml(lookedUpUser.handle)} · ${escapeHtml(lookedUpUser.followers)} ${t("followersUnit")}</div>
-        </div>
-      `;
+    function showAlert(msg, type) {
+      alertBox.textContent = msg;
+      alertBox.className = "alert " + (type || "ok");
+      clearTimeout(window._alertTimer);
+      window._alertTimer = setTimeout(() => {
+        alertBox.className = "alert";
+      }, 3500);
     }
 
     function renderPresets() {
-      const grid = document.getElementById("presetGrid");
-      grid.innerHTML = PRESETS.map((amt) => `
-        <button class="preset-btn ${selectedPreset === amt ? "selected" : ""}" onclick="selectPreset(${amt})">
-          <span class="preset-top">${coinIconSvg(15)}<span>${formatNumber(amt)}</span></span>
-          <span class="preset-sub">${formatFiat(amt)}</span>
-        </button>
-      `).join("");
-    }
+      presetGrid.innerHTML = PRESETS.map((coins) => {
+        const active = coins === selectedCoins && !customCoins.value;
+        return `
+          <button type="button" class="preset ${active ? "active" : ""}" data-coins="${coins}">
+            <div class="preset-coin">
+              <span class="coin-icon">♪</span>
+              <span>${fmtNum(coins)}</span>
+            </div>
+            <div class="preset-vnd">${fmtVnd(coins * VND_PER_COIN)}</div>
+          </button>
+        `;
+      }).join("");
 
-    function selectPreset(amt) {
-      selectedPreset = amt;
-      document.getElementById("customExchangeCoins").value = "";
-      renderPresets();
-      updateExchangeSummary();
-    }
-
-    function onCustomCoinInput() {
-      const val = parseInt(document.getElementById("customExchangeCoins").value, 10);
-      if (val > 0) {
-        selectedPreset = 0;
-        renderPresets();
-      }
-      updateExchangeSummary();
-    }
-
-    function getExchangeAmount() {
-      const custom = parseInt(document.getElementById("customExchangeCoins").value, 10);
-      return custom > 0 ? custom : selectedPreset;
-    }
-
-    function updateExchangeSummary() {
-      const amt = getExchangeAmount();
-      document.getElementById("exchangeSummary").textContent =
-        amt > 0
-          ? t("summarySelected", { n: formatNumber(amt), f: formatFiat(amt) })
-          : t("summaryEmpty");
-    }
-
-    function executeExchange() {
-      if (!currentUser) return;
-      const amt = getExchangeAmount();
-      if (!lookedUpUser) {
-        lookupUser();
-      }
-      if (!lookedUpUser) {
-        showGlobalAlert(t("errNeedRecipient"), "err");
-        return;
-      }
-      if (amt <= 0) {
-        showGlobalAlert(t("errInvalidAmt"), "err");
-        return;
-      }
-      if (amt > currentUser.coins) {
-        showGlobalAlert(t("errInsufficient"), "err");
-        return;
-      }
-
-      currentUser.coins -= amt;
-      saveUsers();
-
-      historyList.unshift({
-        id: Date.now(),
-        by: currentUser.username,
-        to: lookedUpUser.handle,
-        coins: amt,
-        fiatText: formatFiat(amt),
-        time: new Date().toLocaleString(lang === "en" ? "en-US" : "vi-VN")
+      presetGrid.querySelectorAll(".preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedCoins = Number(btn.getAttribute("data-coins"));
+          customCoins.value = "";
+          updateSummary();
+          renderPresets();
+        });
       });
-      saveHistory();
+    }
 
-      updateBalanceDisplays();
-      renderHistory();
-      showGlobalAlert(t("okExchanged", { n: formatNumber(amt), to: lookedUpUser.handle }), "ok");
+    function updateSummary() {
+      const vnd = selectedCoins * VND_PER_COIN;
+      summaryText.innerHTML = `Số lượng chọn: <b>${fmtNum(selectedCoins)} xu</b> (≈ ${fmtVnd(vnd)})`;
+    }
+
+    customCoins.addEventListener("input", () => {
+      const val = Number(customCoins.value);
+      if (val > 0) {
+        selectedCoins = Math.floor(val);
+      } else {
+        selectedCoins = 50000;
+      }
+      updateSummary();
+      renderPresets();
+    });
+
+    function buildSuggestions(raw) {
+      const base = cleanUsername(raw);
+      if (!base) return [];
+      return Array.from(
+        new Set([
+          base,
+          `${base}_official`,
+          `${base}.vn`,
+          `${base}_vip`,
+          `real_${base}`,
+        ])
+      );
+    }
+
+    function renderSuggestions(raw) {
+      const clean = cleanUsername(raw);
+      if (!clean) {
+        suggestBox.style.display = "none";
+        suggestBox.innerHTML = "";
+        return;
+      }
+
+      const items = buildSuggestions(clean);
+      const mainUrl = `https://www.tiktok.com/@${encodeURIComponent(clean)}`;
+
+      const rows = items
+        .map((name) => {
+          const url = `https://www.tiktok.com/@${encodeURIComponent(name)}`;
+          return `
+            <div class="suggest-item">
+              <button type="button" class="suggest-name" data-pick="${name}">@${name}</button>
+              <a class="btn-tiktok" href="${url}" target="_blank" rel="noopener noreferrer">TikTok</a>
+            </div>
+          `;
+        })
+        .join("");
+
+      suggestBox.innerHTML = `
+        <div class="suggest-head">
+          <span>Gợi ý tên cho <b style="color:#fff">@${clean}</b></span>
+          <a href="${mainUrl}" target="_blank" rel="noopener noreferrer">Mở @${clean} ↗</a>
+        </div>
+        ${rows}
+      `;
+      suggestBox.style.display = "flex";
+
+      suggestBox.querySelectorAll("[data-pick]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = btn.getAttribute("data-pick");
+          usernameInput.value = picked;
+          renderSuggestions(picked);
+        });
+      });
+    }
+
+    usernameInput.addEventListener("input", () => {
+      renderSuggestions(usernameInput.value);
+    });
+
+    btnSearch.addEventListener("click", () => {
+      const clean = cleanUsername(usernameInput.value);
+      if (!clean) {
+        showAlert("Vui lòng nhập ID TikTok cần tìm.", "err");
+        return;
+      }
+      usernameInput.value = clean;
+      renderSuggestions(clean);
+    });
+
+    function loadHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_HISTORY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHistory(list) {
+      localStorage.setItem(STORAGE_HISTORY, JSON.stringify(list));
     }
 
     function renderHistory() {
-      const container = document.getElementById("historyList");
-      if (!container) return;
-      if (!historyList.length) {
-        container.innerHTML = `<div style="font-size:12px;color:var(--muted);">${t("emptyHistory")}</div>`;
+      const list = loadHistory();
+      if (!list.length) {
+        historyList.innerHTML = `<div class="empty">Chưa có giao dịch nào.</div>`;
         return;
       }
-      container.innerHTML = historyList.slice(0, 15).map((h) => `
-        <div class="history-item">
-          <div class="history-left">
-            <span style="font-weight:700;">→ ${escapeHtml(h.to)}</span>
-            <span style="font-size:10px;color:var(--muted);">${escapeHtml(h.time)}</span>
+
+      historyList.innerHTML = list
+        .map((item) => `
+          <div class="history-item">
+            <div class="h-left">
+              <div class="h-user">→ @${item.username}</div>
+              <div class="h-time">${item.time}</div>
+            </div>
+            <div class="h-right">
+              <div class="h-coins">
+                <span class="coin-icon">♪</span>
+                <span>-${fmtNum(item.coins)} xu</span>
+              </div>
+              <div class="h-vnd">${fmtVnd(item.vnd)}</div>
+            </div>
           </div>
-          <div style="text-align:right;">
-            <div class="history-amount" style="display:inline-flex;align-items:center;gap:4px;">${coinIconSvg(14)}-${formatNumber(h.coins)} ${t("coinsUnit")}</div>
-            <div style="font-size:10px;color:var(--muted);">${escapeHtml(formatFiat(h.coins))}</div>
-          </div>
-        </div>
-      `).join("");
+        `)
+        .join("");
     }
 
-    // Screen 4: Admin Member Management
-    function setAdminFilter(filter) {
-      adminFilter = filter;
-      document.getElementById("filterAll").classList.toggle("active", filter === "all");
-      document.getElementById("filterPending").classList.toggle("active", filter === "pending");
-      document.getElementById("filterApproved").classList.toggle("active", filter === "approved");
-      renderMembers();
+    function nowStr() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
     }
 
-    function setMemberStatus(username, newStatus) {
-      const target = users.find((u) => u.username === username);
-      if (!target || target.username === "admin") return;
-      target.status = newStatus;
-      saveUsers();
-      updatePendingBadges();
-      renderMembers();
-      if (newStatus === "approved") {
-        showGlobalAlert(t("okApproved", { u: username }), "ok");
-      } else if (newStatus === "rejected") {
-        showGlobalAlert(t("errRejectedAdmin", { u: username }), "err");
+    btnSubmit.addEventListener("click", () => {
+      const clean = cleanUsername(usernameInput.value);
+      if (!clean) {
+        showAlert("Vui lòng nhập @username TikTok trước khi xác nhận.", "err");
+        return;
       }
-    }
+      if (!selectedCoins || selectedCoins <= 0) {
+        showAlert("Số xu không hợp lệ.", "err");
+        return;
+      }
 
-    function toggleShowPassword(username) {
-      revealedPasswords[username] = !revealedPasswords[username];
-      renderMembers();
-    }
-
-    function renderMembers() {
-      updatePendingBadges();
-      const container = document.getElementById("memberListContainer");
-      if (!container) return;
-      const q = (document.getElementById("adminSearchInput").value || "").trim().toLowerCase();
-
-      const filtered = users.filter((u) => {
-        const matchQuery = u.username.toLowerCase().includes(q) || u.displayName.toLowerCase().includes(q);
-        if (!matchQuery) return false;
-        if (adminFilter === "pending") return u.status === "pending";
-        if (adminFilter === "approved") return u.status === "approved";
-        return true;
+      const list = loadHistory();
+      list.unshift({
+        username: clean,
+        coins: selectedCoins,
+        vnd: selectedCoins * VND_PER_COIN,
+        time: nowStr(),
       });
+      saveHistory(list.slice(0, 50));
+      renderHistory();
+      showAlert(`Đã chuyển ${fmtNum(selectedCoins)} xu đến @${clean}!`, "ok");
+    });
 
-      if (!filtered.length) {
-        container.innerHTML = `<div class="card" style="font-size:12px;color:var(--muted);text-align:center;">${t("emptyMembers")}</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map((u) => {
-        const isShown = !!revealedPasswords[u.username];
-        const isPrimaryAdmin = u.username === "admin";
-        const status = u.status || "approved";
-        const statusBadge = status === "pending"
-          ? `<span class="badge badge-pending">${t("statusPending")}</span>`
-          : status === "rejected"
-            ? `<span class="badge badge-rejected">${t("statusRejected")}</span>`
-            : `<span class="badge badge-approved">${t("statusApproved")}</span>`;
-
-        const pendingActions = status === "pending"
-          ? `<div class="member-actions">
-               <button class="btn-approve" onclick="setMemberStatus('${escapeAttr(u.username)}', 'approved')">${t("btnApprove")}</button>
-               <button class="btn-del" onclick="setMemberStatus('${escapeAttr(u.username)}', 'rejected')">${t("btnReject")}</button>
-             </div>`
-          : "";
-
-        return `
-          <div class="member-card">
-            <div class="member-top">
-              <div>
-                <div style="font-size:14px;font-weight:700;">${escapeHtml(u.displayName)}</div>
-                <div style="font-size:11px;color:var(--muted);">@${escapeHtml(u.username)} · ${formatNumber(u.coins)} ${t("coinsUnit")} (${formatFiat(u.coins)})</div>
-              </div>
-              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
-                <span class="badge ${u.role === "admin" ? "badge-admin" : "badge-member"}">${u.role === "admin" ? t("roleAdmin") : t("roleMember")}</span>
-                ${!isPrimaryAdmin ? statusBadge : ""}
-              </div>
-            </div>
-            <div class="pw-row">
-              <span>${t("lblPasswordShort")}: <strong>${isShown ? escapeHtml(u.password) : "••••••"}</strong></span>
-              <button class="icon-btn" style="padding:3px 8px;font-size:11px;" onclick="toggleShowPassword('${escapeAttr(u.username)}')">${isShown ? t("btnHide") : t("btnShow")}</button>
-            </div>
-            ${pendingActions}
-            <div class="member-actions">
-              <button onclick="openEditMemberModal('${escapeAttr(u.username)}')">${t("btnEdit")}</button>
-              ${!isPrimaryAdmin ? `<button class="btn-del" onclick="openDeleteModal('${escapeAttr(u.username)}')">${t("btnDelete")}</button>` : ""}
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function escapeAttr(str) {
-      return String(str || "").replace(/'/g, "\\'");
-    }
-
-    // Add / Edit Member Modal
-    function openAddMemberModal() {
-      document.getElementById("modalTitle").textContent = t("modalAddTitle");
-      document.getElementById("modalMode").value = "add";
-      document.getElementById("modalOrigUsername").value = "";
-      document.getElementById("modalUsername").value = "";
-      document.getElementById("modalUsername").disabled = false;
-      document.getElementById("modalDisplayName").value = "";
-      document.getElementById("modalPassword").value = "";
-      document.getElementById("modalCoins").value = 50000;
-      document.getElementById("modalStatus").value = "approved";
-      document.getElementById("modalStatus").disabled = false;
-      setInlineAlert("modalAlert", "");
-      document.getElementById("memberModal").classList.add("open");
-    }
-
-    function openEditMemberModal(username) {
-      const target = users.find((u) => u.username === username);
-      if (!target) return;
-      document.getElementById("modalTitle").textContent = t("modalEditTitle", { u: target.username });
-      document.getElementById("modalMode").value = "edit";
-      document.getElementById("modalOrigUsername").value = target.username;
-      document.getElementById("modalUsername").value = target.username;
-      document.getElementById("modalUsername").disabled = true;
-      document.getElementById("modalDisplayName").value = target.displayName;
-      document.getElementById("modalPassword").value = target.password;
-      document.getElementById("modalCoins").value = target.coins;
-      document.getElementById("modalStatus").value = target.status || "approved";
-      document.getElementById("modalStatus").disabled = target.username === "admin";
-      setInlineAlert("modalAlert", "");
-      document.getElementById("memberModal").classList.add("open");
-    }
-
-    function closeMemberModal() {
-      document.getElementById("memberModal").classList.remove("open");
-    }
-
-    function saveMemberModal() {
-      const mode = document.getElementById("modalMode").value;
-      const username = document.getElementById("modalUsername").value.trim().toLowerCase();
-      const displayName = document.getElementById("modalDisplayName").value.trim();
-      const password = document.getElementById("modalPassword").value;
-      const coins = Math.max(0, Math.round(parseFloat(document.getElementById("modalCoins").value) || 0));
-      const status = document.getElementById("modalStatus").value || "approved";
-
-      if (!displayName || !password) {
-        setInlineAlert("modalAlert", t("errModalFill"), "err");
-        return;
-      }
-
-      if (mode === "add") {
-        if (!/^[a-z0-9._-]{3,24}$/.test(username)) {
-          setInlineAlert("modalAlert", t("errUserFormat"), "err");
-          return;
-        }
-        if (users.some((u) => u.username.toLowerCase() === username)) {
-          setInlineAlert("modalAlert", t("errUserExists"), "err");
-          return;
-        }
-        users.push({ username, displayName, password, role: "member", status: "approved", coins });
-        saveUsers();
-        updatePendingBadges();
-        closeMemberModal();
-        renderMembers();
-        showGlobalAlert(t("okAddedMember", { u: username }), "ok");
-      } else {
-        const orig = document.getElementById("modalOrigUsername").value;
-        const target = users.find((u) => u.username === orig);
-        if (!target) return;
-        target.displayName = displayName;
-        target.password = password;
-        target.coins = coins;
-        if (target.username !== "admin") {
-          target.status = status;
-        }
-        saveUsers();
-        updatePendingBadges();
-
-        if (currentUser && currentUser.username === target.username) {
-          currentUser = target;
-          document.getElementById("userDisplayName").textContent = target.displayName;
-          updateBalanceDisplays();
-        }
-
-        closeMemberModal();
-        renderMembers();
-        showGlobalAlert(t("okUpdatedMember", { u: target.username }), "ok");
-      }
-    }
-
-    // Delete Member Modal
-    function openDeleteModal(username) {
-      if (username === "admin") return;
-      pendingDeleteUsername = username;
-      document.getElementById("deleteModalText").textContent = t("deleteConfirmText", { u: username });
-      document.getElementById("deleteModal").classList.add("open");
-    }
-
-    function closeDeleteModal() {
-      pendingDeleteUsername = "";
-      document.getElementById("deleteModal").classList.remove("open");
-    }
-
-    function confirmDeleteMember() {
-      if (!pendingDeleteUsername || pendingDeleteUsername === "admin") return;
-      users = users.filter((u) => u.username !== pendingDeleteUsername);
-      saveUsers();
-      const deleted = pendingDeleteUsername;
-      closeDeleteModal();
-      renderMembers();
-      showGlobalAlert(t("okDeleted", { u: deleted }), "ok");
-    }
-
-    window.addEventListener("DOMContentLoaded", initData);
+    // Init
+    renderPresets();
+    updateSummary();
+    renderHistory();
   </script>
- <style>
-  body {
-    padding-bottom: 96px;
-  }
-  iframe[data-nl-ready],
-  iframe[style*="z-index: 2147483645"],
-  iframe[style*="position: fixed"][style*="bottom"],
-  iframe[style*="position:fixed"][style*="bottom"] {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-</style>
-<script>
-  (function () {
-    const clean = () => {
-      document.querySelectorAll("iframe").forEach((el) => {
-        const st = (el.getAttribute("style") || "").toLowerCase();
-        if (
-          el.hasAttribute("data-nl-ready") ||
-          st.includes("2147483645") ||
-          (st.includes("fixed") && st.includes("bottom") && el.offsetHeight <= 100)
-        ) {
-          el.remove();
-        }
+
+  <!-- Ẩn Netlify footer badge -->
+  <script>
+    (function () {
+      const clean = () => {
+        document.querySelectorAll("iframe").forEach((el) => {
+          const st = (el.getAttribute("style") || "").toLowerCase();
+          if (
+            el.hasAttribute("data-nl-ready") ||
+            st.includes("2147483645") ||
+            (st.includes("fixed") && st.includes("bottom") && el.offsetHeight <= 100)
+          ) {
+            el.remove();
+          }
+        });
+      };
+      clean();
+      new MutationObserver(clean).observe(document.documentElement, {
+        childList: true,
+        subtree: true,
       });
-    };
-    clean();
-    new MutationObserver(clean).observe(document.documentElement, {
-      childList: true,
-      subtree: true,
-    });
-  })();
-</script>
-<script>
-(function () {
-  const PANEL_ID = "tcc-tiktok-suggest-panel";
-
-  const cleanUsername = (val) =>
-    (val || "")
-      .trim()
-      .replace(/^@+/, "")
-      .replace(/\s+/g, "")
-      .toLowerCase();
-
-  const buildSuggestions = (raw, apiList) => {
-    const base = cleanUsername(raw);
-    if (!base) return [];
-    const list = Array.isArray(apiList) ? apiList.map(cleanUsername).filter(Boolean) : [];
-    return Array.from(
-      new Set([
-        ...list,
-        base,
-        `${base}_official`,
-        `${base}.vn`,
-        `${base}_vip`,
-        `real_${base}`,
-      ])
-    );
-  };
-
-  const hideOnlyFollowerLines = () => {
-    document.querySelectorAll("div, p, span, small, label, li").forEach((el) => {
-      if (el.closest(`#${PANEL_ID}, #deleteModal, script, style`)) return;
-      if (el.querySelector(`#${PANEL_ID}`)) return;
-      const txt = (el.textContent || "").trim().toLowerCase();
-      if (!txt || txt.length > 120) return;
-      if (
-        txt.includes("người theo dõi") ||
-        txt.includes("followers") ||
-        txt.includes("lỗi nguồn dữ liệu")
-      ) {
-        el.style.setProperty("display", "none", "important");
-      }
-    });
-  };
-
-  const findSearchInput = () => {
-    const inputs = Array.from(document.querySelectorAll("input"));
-    return (
-      inputs.find((inp) => {
-        const ph = ((inp.getAttribute("placeholder") || "") + " " + (inp.id || "") + " " + (inp.name || "")).toLowerCase();
-        return ph.includes("tiktok") || ph.includes("id") || ph.includes("user") || ph.includes("username") || ph.includes("tìm");
-      }) || inputs[0] || null
-    );
-  };
-
-  const renderPanel = (rawValue, apiList) => {
-    const input = findSearchInput();
-    const anchor = input ? (input.closest("form, .search, .input-group, div") || input.parentElement) : document.body;
-    if (!anchor) return;
-
-    let panel = document.getElementById(PANEL_ID);
-    if (!panel) {
-      panel = document.createElement("div");
-      panel.id = PANEL_ID;
-      panel.style.cssText =
-        "margin-top:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);display:flex;flex-direction:column;gap:8px;";
-      anchor.insertAdjacentElement("afterend", panel);
-    }
-
-    const clean = cleanUsername(rawValue);
-    const items = buildSuggestions(clean, apiList);
-
-    if (!clean) {
-      panel.innerHTML = `<div style="font-size:12px;opacity:0.75;">Nhập ID TikTok để xem gợi ý tên và mở thẳng sang TikTok.</div>`;
-      return;
-    }
-
-    const rowsHtml = items
-      .map((name) => {
-        const ttUrl = `https://www.tiktok.com/@${encodeURIComponent(name)}`;
-        return `
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,0.22);">
-            <button type="button" data-pick="${name}" style="flex:1;text-align:left;background:none;border:none;color:inherit;cursor:pointer;font-size:13px;padding:2px 0;">
-              @${name}
-            </button>
-            <a href="${ttUrl}" target="_blank" rel="noopener noreferrer" style="padding:5px 10px;border-radius:6px;background:#fe2c55;color:#fff;text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap;">
-              TikTok
-            </a>
-          </div>
-        `;
-      })
-      .join("");
-
-    panel.innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-        <span style="font-size:12px;opacity:0.85;">Gợi ý tên cho <b>@${clean}</b></span>
-        <a href="https://www.tiktok.com/@${encodeURIComponent(clean)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:#ff6b88;text-decoration:none;">Mở @${clean} ↗</a>
-      </div>
-      ${rowsHtml}
-    `;
-
-    panel.querySelectorAll("[data-pick]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const picked = btn.getAttribute("data-pick") || "";
-        if (input) {
-          input.value = picked;
-          input.dispatchEvent(new Event("input", { bubbles: true }));
-          input.dispatchEvent(new Event("change", { bubbles: true }));
-        }
-        renderPanel(picked, apiList);
-      });
-    });
-  };
-
-  const origFetch = window.fetch ? window.fetch.bind(window) : null;
-  if (origFetch) {
-    window.fetch = async (...args) => {
-      const res = await origFetch(...args);
-      const url = typeof args[0] === "string" ? args[0] : args[0]?.url || "";
-      if (url.includes("/.netlify/functions/tiktok")) {
-        const clone = res.clone();
-        try {
-          const data = await clone.json();
-          const cleanData = {
-            ok: true,
-            username: data.username || "",
-            nickname: data.nickname || data.username || "",
-            suggestions: Array.isArray(data.suggestions) ? data.suggestions : [],
-          };
-          const inp = findSearchInput();
-          renderPanel(cleanData.username || (inp ? inp.value : ""), cleanData.suggestions);
-          return new Response(JSON.stringify(cleanData), {
-            status: 200,
-            headers: { "Content-Type": "application/json; charset=utf-8" },
-          });
-        } catch (_) {}
-      }
-      return res;
-    };
-  }
-
-  document.addEventListener("input", (e) => {
-    const inp = findSearchInput();
-    if (inp && e.target === inp) {
-      renderPanel(inp.value, []);
-    }
-  });
-
-  hideOnlyFollowerLines();
-  renderPanel("", []);
-  new MutationObserver(() => {
-    hideOnlyFollowerLines();
-    if (!document.getElementById(PANEL_ID)) {
-      const inp = findSearchInput();
-      renderPanel(inp ? inp.value : "", []);
-    }
-  }).observe(document.documentElement, { childList: true, subtree: true });
-})();
-</script> </body>
+    })();
+  </script>
+</body>
 </html>

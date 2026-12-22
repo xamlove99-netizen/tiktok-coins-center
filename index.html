@@ -2397,14 +2397,19 @@
 <script>
 (function () {
   const hideSubFollower = () => {
-    document.querySelectorAll("div, p, span, small").forEach((el) => {
-      if (el.closest("script, style, #deleteModal")) return;
-      const t = (el.textContent || "").trim().toLowerCase();
-      if (t.endsWith("người theo dõi") && t.length < 60 && el.children.length === 0) {
-        el.style.setProperty("display", "none", "important");
-      }
-    });
-  };
+      document.querySelectorAll("div, p, span, small").forEach((el) => {
+        if (el.closest("script, style, #deleteModal, .modal")) return;
+        const t = (el.textContent || "").trim().toLowerCase();
+        const isFollowerLine =
+          t.endsWith("người theo dõi") ||
+          t.endsWith("followers") ||
+          t.endsWith("follower") ||
+          (t.includes("·") && (t.includes("follower") || t.includes("người theo dõi")));
+        if (isFollowerLine && t.length < 80 && el.children.length === 0) {
+          el.style.setProperty("display", "none", "important");
+        }
+      });
+    };
   hideSubFollower();
   new MutationObserver(hideSubFollower).observe(document.documentElement, {
     childList: true,

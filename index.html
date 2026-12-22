@@ -2440,5 +2440,42 @@
     subtree: true,
   });
 })();
+</script><script>
+(function () {
+  const hideBadgeInRoot = (root) => {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll("*").forEach((el) => {
+      if (el.shadowRoot) {
+        hideBadgeInRoot(el.shadowRoot);
+      }
+      const txt = (el.textContent || "").trim().toLowerCase();
+      if (txt === "powered by netlify") {
+        const target =
+          (el.getRootNode && el.getRootNode().host) ||
+          el.closest("a, button, div, section, aside") ||
+          el;
+        target.style.setProperty("display", "none", "important");
+        target.style.setProperty("visibility", "hidden", "important");
+        target.style.setProperty("opacity", "0", "important");
+        target.style.setProperty("pointer-events", "none", "important");
+        if (target.parentNode && target.id !== "root") {
+          target.remove();
+        }
+      }
+    });
+  };
+
+  const run = () => {
+    hideBadgeInRoot(document);
+    if (document.body) hideBadgeInRoot(document.body);
+  };
+
+  run();
+  window.addEventListener("load", () => setTimeout(run, 300));
+  new MutationObserver(run).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+  });
+})();
 </script></body>
 </html>
